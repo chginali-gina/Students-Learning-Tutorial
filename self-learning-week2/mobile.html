@@ -1,0 +1,3822 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高中自主學習・第二週引導課程｜手機直式版</title>
+  <meta name="claude:search" content="高中自主學習第二週引導課程的簡報式網頁，主題是用 AI 與 Google 查找文獻與資料。共 14 張投影片，涵蓋工具比較、Perplexity 提問法、Google 關鍵字、可信度檢核、避免 AI 幻覺、APA 引用、學術誠信、表單範例與實作練習。咖啡、奶茶、焦糖與奶油色系，可用方向鍵換頁。">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* === Image 1 Exact Palette === */
+      --swiss-coffee: #F6EBCE;
+      --swiss-light: #FBF5E6;
+      --lemon-meringue: #F2DDB9;
+      --blue-veil: #E5BF89;
+      --hillside-grove: #A78B71;
+      --dark-chocolate: #4A382D;
+      --chocolate-soft: #6F5849;
+
+      /* === Week 1 Unified Theme: Hillside Grove 橄欖森綠系 === */
+      --w1-main: #A78B71;
+      --w1-deep: #6F5849;
+      --w1-mid: #CDB79F;
+      --w1-soft: #E4D5C3;
+      --w1-tint: #F3EADD;
+
+      /* === Week 2 Unified Theme: 咖啡奶茶系 === */
+      --w2-main: #A78B71;
+      --w2-deep: #6F5849;
+      --w2-mid: #E5BF89;
+      --w2-soft: #F2DDB9;
+      --w2-tint: #F8EDD6;
+
+      /* === Week 3 & Template Unified Theme: Lemon Meringue 檸檬奶油黃系 === */
+      --w3-main: #D9AD72;
+      --w3-deep: #8A6440;
+      --w3-mid: #E5BF89;
+      --w3-soft: #F2DDB9;
+      --w3-tint: #FAF0DC;
+
+      --font-display: 'Noto Serif TC', 'PingFang TC', 'Songti TC', serif;
+      --font-body: 'Noto Sans TC', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--swiss-coffee);
+      color: var(--dark-chocolate);
+      font-family: var(--font-body);
+      font-size: 32px;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .viewport-shell {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--swiss-coffee);
+    }
+
+    .deck-stage {
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: center center;
+      transform: translate(-50%, -50%) scale(1);
+      background-color: var(--swiss-coffee);
+      box-shadow: 0 24px 70px rgba(74, 56, 45, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* StudioJoy Editorial Top Navigation Bar (clean cream + colored accent strip) */
+    .top-bar {
+      position: relative;
+      z-index: 30;
+      height: 82px;
+      padding: 10px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: var(--swiss-light);
+      border-bottom: 3px solid rgba(74, 56, 45, 0.12);
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-tab {
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+      background: var(--swiss-coffee);
+      color: var(--dark-chocolate);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--dark-chocolate);
+    }
+
+    .nav-tab.active[data-theme="home"] { background: var(--dark-chocolate); color: var(--swiss-coffee); }
+    .nav-tab.active[data-theme="w1"]   { background: var(--w1-deep); color: #ffffff; }
+    .nav-tab.active[data-theme="w2"]   { background: var(--w2-deep); color: #ffffff; }
+    .nav-tab.active[data-theme="w3"]   { background: var(--w3-deep); color: #ffffff; }
+    .nav-tab.active[data-theme="links"]{ background: var(--dark-chocolate); color: var(--lemon-meringue); }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2.5px solid rgba(74, 56, 45, 0.24);
+      background: var(--swiss-light);
+      color: var(--dark-chocolate);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--swiss-coffee);
+      border-color: var(--dark-chocolate);
+    }
+
+    .ctrl-btn.links-trigger {
+      background: var(--dark-chocolate);
+      color: var(--lemon-meringue);
+      border-color: var(--dark-chocolate);
+    }
+
+    .ctrl-btn.links-trigger:hover {
+      background: #36281F;
+    }
+
+    .slide-counter {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--dark-chocolate);
+      background: var(--swiss-coffee);
+      border-radius: 14px;
+      padding: 8px 18px;
+      min-width: 126px;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* Progress bar colored dynamically by week */
+    .progress-track {
+      position: relative;
+      z-index: 30;
+      height: 8px;
+      background: rgba(74, 56, 45, 0.08);
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: var(--dark-chocolate);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Slides Viewport */
+    .slides-viewport {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 20px 30px 24px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+      background-color: var(--swiss-coffee);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === Unified Week Slide Backgrounds (Subtle StudioJoy Editorial Wash) === */
+    .slide[data-theme="w1"] {
+      background-color: #F8EED8;
+      background-image:
+        radial-gradient(ellipse 900px 420px at 95% 4%, rgba(167, 139, 113, 0.22), transparent 68%),
+        radial-gradient(ellipse 760px 360px at 4% 96%, rgba(167, 139, 113, 0.18), transparent 68%);
+    }
+
+    .slide[data-theme="w2"] {
+      background-color: #F8EED8;
+      background-image:
+        radial-gradient(ellipse 900px 420px at 95% 4%, rgba(229, 191, 137, 0.65), transparent 68%),
+        radial-gradient(ellipse 760px 360px at 4% 96%, rgba(229, 191, 137, 0.55), transparent 68%);
+    }
+
+    .slide[data-theme="w3"] {
+      background-color: #FAF0DC;
+      background-image:
+        radial-gradient(ellipse 900px 420px at 95% 4%, rgba(242, 221, 185, 0.72), transparent 68%),
+        radial-gradient(ellipse 760px 360px at 4% 96%, rgba(242, 221, 185, 0.60), transparent 68%);
+    }
+
+    /* === Editorial Slide Header Banner (StudioJoy clean minimal banner + sparkles) === */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 26px;
+      border-radius: 22px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide[data-theme="w1"] .slide-header {
+      background: linear-gradient(100deg, var(--w1-mid) 0%, var(--w1-soft) 65%, var(--swiss-coffee) 100%);
+    }
+    .slide[data-theme="w2"] .slide-header {
+      background: linear-gradient(100deg, var(--w2-mid) 0%, var(--w2-soft) 65%, var(--swiss-coffee) 100%);
+    }
+    .slide[data-theme="w3"] .slide-header {
+      background: linear-gradient(100deg, var(--w3-mid) 0%, var(--w3-soft) 65%, var(--swiss-coffee) 100%);
+    }
+    .slide[data-theme="links"] .slide-header {
+      background: linear-gradient(100deg, var(--dark-chocolate) 0%, #6F5849 100%);
+      color: var(--swiss-coffee);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .week-badge {
+      font-size: 32px;
+      font-weight: 900;
+      padding: 8px 24px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-w1 { background: var(--w1-deep); color: #ffffff; }
+    .badge-w2 { background: var(--w2-deep); color: #ffffff; }
+    .badge-w3 { background: var(--w3-deep); color: #ffffff; }
+    .badge-dark { background: var(--dark-chocolate); color: var(--lemon-meringue); }
+    .badge-cream { background: var(--lemon-meringue); color: var(--dark-chocolate); }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--dark-chocolate);
+      line-height: 1.16;
+      letter-spacing: 0.03em;
+    }
+
+    .slide[data-theme="links"] .slide-title {
+      color: var(--swiss-coffee);
+    }
+
+    .time-pill {
+      font-size: 32px;
+      font-weight: 900;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: var(--swiss-light);
+      color: var(--dark-chocolate);
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.15;
+    }
+
+    /* === StudioJoy Editorial Flat Pastel Blocks === */
+    .joy-card {
+      border-radius: 26px;
+      padding: 24px 28px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+      border: 2.5px solid transparent;
+    }
+
+    /* Subtle StudioJoy sparkle corner decoration */
+    .joy-card .sparkle {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      font-size: 32px;
+      opacity: 0.35;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    /* Week 1 Cards (Hillside Grove family ONLY) */
+    .card-w1-solid  { background: var(--w1-main); color: #ffffff; }
+    .card-w1-mid    { background: var(--w1-mid);  color: var(--dark-chocolate); }
+    .card-w1-soft   { background: var(--w1-soft); border-color: var(--w1-mid); color: var(--dark-chocolate); }
+    .card-w1-cream  { background: var(--swiss-coffee); border-color: var(--w1-main); color: var(--dark-chocolate); }
+
+    /* Visual Flowchart Diagram Helpers (Slides 15 & 16) */
+    .flow-diagram {
+      flex: 1;
+      display: grid;
+      align-items: stretch;
+      gap: 14px;
+      min-height: 0;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--w1-deep);
+      user-select: none;
+    }
+    .flow-down {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--w1-deep);
+      margin: 4px 0;
+    }
+    .diagram-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--swiss-light);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    .diagram-key {
+      background: var(--w1-deep);
+      color: #ffffff;
+      padding: 4px 16px;
+      border-radius: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .check-cell {
+      background: var(--swiss-light);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 32px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Week 2 Cards (Blue Veil family ONLY) */
+    .card-w2-solid  { background: var(--w2-deep); color: #ffffff; }
+    .card-w2-mid    { background: var(--w2-mid);  color: var(--dark-chocolate); }
+    .card-w2-soft   { background: var(--w2-soft); color: var(--dark-chocolate); }
+    .card-w2-cream  { background: var(--swiss-coffee); border-color: var(--w2-main); color: var(--dark-chocolate); }
+    .card-w2-star   { background: var(--w2-mid); border: 4px solid var(--w2-deep); color: var(--dark-chocolate); }
+
+    /* Week 3 Cards (Lemon Meringue family ONLY) */
+    .card-w3-solid  { background: var(--w3-deep); color: #ffffff; }
+    .card-w3-mid    { background: var(--w3-mid);  color: var(--dark-chocolate); }
+    .card-w3-soft   { background: var(--w3-soft); color: var(--dark-chocolate); }
+    .card-w3-cream  { background: var(--swiss-light); border-color: var(--w3-main); color: var(--dark-chocolate); }
+    .card-w3-star   { background: var(--w3-mid); border: 4px solid var(--w3-deep); color: var(--dark-chocolate); }
+
+    /* Neutral Chocolate / Swiss Coffee Cards */
+    .card-choc { background: var(--dark-chocolate); color: var(--swiss-coffee); }
+    .card-cream { background: var(--swiss-light); border-color: rgba(74, 56, 45, 0.16); color: var(--dark-chocolate); }
+
+    /* Card Typography (STRICT >= 32px!) */
+    .big-head {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mid-head {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      height: 54px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .num-w1 { background: var(--w1-deep); color: #ffffff; }
+    .num-w2 { background: var(--w2-deep); color: #ffffff; }
+    .num-w3 { background: var(--w3-deep); color: #ffffff; }
+    .num-choc { background: var(--dark-chocolate); color: var(--lemon-meringue); }
+    .num-cream { background: var(--swiss-coffee); color: var(--dark-chocolate); }
+
+    /* Crisp Keyword Chips (Core visual element for ultra-scannable classroom slides!) */
+    .kw-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .kw-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 33px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 10px 20px;
+      border-radius: 16px;
+      background: var(--swiss-light);
+      color: var(--dark-chocolate);
+    }
+
+    .kw-chip.on-cream {
+      background: var(--w1-soft);
+    }
+    .slide[data-theme="w2"] .kw-chip.on-cream {
+      background: var(--w2-soft);
+    }
+    .slide[data-theme="w3"] .kw-chip.on-cream {
+      background: var(--w3-soft);
+    }
+
+    .kw-chip.dark {
+      background: var(--dark-chocolate);
+      color: var(--swiss-coffee);
+    }
+
+    .kw-line {
+      background: rgba(251, 245, 230, 0.88);
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-size: 33px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--dark-chocolate);
+    }
+
+    .kw-line strong {
+      font-weight: 900;
+    }
+
+    /* Example Light-Gray Box for Template */
+    .tpl-demo {
+      background: rgba(251, 245, 230, 0.92);
+      border-left: 8px solid #A78B71;
+      border-radius: 16px;
+      padding: 13px 20px;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.34;
+      color: #6F5849;
+    }
+
+    .tpl-demo strong {
+      color: var(--dark-chocolate);
+      font-weight: 900;
+    }
+
+    /* StudioJoy Crisp Editorial Buttons (STRICT >= 32px!) */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.18;
+      padding: 12px 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      background: var(--dark-chocolate);
+      color: var(--swiss-coffee);
+      border: 3px solid var(--dark-chocolate);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 56, 45, 0.24);
+    }
+
+    .cta-btn.w1 { background: var(--w1-deep); border-color: var(--w1-deep); color: #ffffff; }
+    .cta-btn.w2 { background: var(--w2-deep); border-color: var(--w2-deep); color: #ffffff; }
+    .cta-btn.w3 { background: var(--w3-deep); border-color: var(--w3-deep); color: #ffffff; }
+    .cta-btn.cream { background: var(--swiss-light); border-color: var(--dark-chocolate); color: var(--dark-chocolate); }
+    .cta-btn.lemon { background: var(--lemon-meringue); border-color: var(--dark-chocolate); color: var(--dark-chocolate); }
+
+    /* Grids filling 100% of remaining space */
+    .fill-grid {
+      flex: 1;
+      display: grid;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .cols-2 { grid-template-columns: 1fr 1fr; }
+    .cols-2-wide { grid-template-columns: 1.12fr 0.88fr; }
+    .cols-2-right { grid-template-columns: 0.86fr 1.14fr; }
+    .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .rows-2 { grid-template-rows: 1fr 1fr; }
+
+    /* Bento 5 Layout */
+    .bento-5 {
+      flex: 1;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+      min-height: 0;
+    }
+    .bento-top { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; min-height: 0; }
+    .bento-bot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; min-height: 0; }
+
+    .clickable-card {
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .clickable-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(74, 56, 45, 0.14);
+    }
+
+    /* === Cover Hero (StudioJoy Editorial Banner + Wavy Edge + Organic Blobs) === */
+    .hero-banner {
+      position: relative;
+      flex: 0 0 390px;
+      border-radius: 28px;
+      background: linear-gradient(120deg, var(--lemon-meringue) 0%, var(--swiss-coffee) 48%, var(--blue-veil) 100%);
+      padding: 32px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0,24 Q180,0 360,24 T720,24 T1080,24 T1440,24 L1440,48 L0,48 Z' fill='%23f9f1e0'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.14;
+      color: var(--dark-chocolate);
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--chocolate-soft);
+      letter-spacing: 0.03em;
+    }
+
+    .hero-collage {
+      width: 560px;
+      height: 310px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* Modals */
+    .overlay-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 70;
+      background: rgba(74, 56, 45, 0.52);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .overlay-modal.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 1800px;
+      max-height: 980px;
+      background: var(--swiss-coffee);
+      border-radius: 28px;
+      border: 4px solid var(--dark-chocolate);
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--dark-chocolate);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .ov-item {
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--dark-chocolate);
+    }
+
+    .ov-item.t-home  { background: var(--swiss-light); border-color: var(--dark-chocolate); }
+    .ov-item.t-w1    { background: var(--w1-soft); border-color: var(--w1-main); }
+    .ov-item.t-w2    { background: var(--w2-mid);  border-color: var(--w2-main); }
+    .ov-item.t-w3    { background: var(--w3-soft); border-color: var(--w3-main); }
+    .ov-item.t-links { background: var(--swiss-light); border-color: var(--dark-chocolate); }
+    .ov-item.current { background: var(--dark-chocolate) !important; color: var(--lemon-meringue) !important; border-color: var(--dark-chocolate) !important; }
+
+    /* 第一週單元 1｜總覽、案例、實作、歷程與反思 */
+    .why-slide {
+      --ink: #39482f;
+      --moss: #505f40;
+      --rust: #964933;
+      --page: #FBF5E6;
+      --rule: #c4cdb4;
+      --hand: var(--font-display);
+    }
+    .why-slide button { font: inherit; color: inherit; cursor: pointer; }
+    .why-slide button:focus-visible { outline: 5px solid #805328; outline-offset: -6px; }
+    .why-slide .slide-title, .u-tools, .u-return, .u-more, .u-ask, .u-paper figcaption {
+      display: flex;
+      align-items: center;
+    }
+    .why-slide .slide-title { gap: 20px; white-space: nowrap; }
+    .u-index {
+      font: 900 40px/1.14 var(--font-body);
+      color: var(--moss);
+      padding-inline: 7px 21px;
+      border-right: 3px solid var(--w1-main);
+    }
+    .u-tools { gap: 22px; flex-shrink: 0; }
+    .why-slide .u-return {
+      white-space: nowrap;
+      flex: none;
+      gap: 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 7px 20px;
+      border: 2px solid var(--moss);
+      color: var(--ink);
+      background: var(--swiss-light);
+    }
+    .u-return svg { width: 32px; height: 32px; stroke: currentColor; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .why-slide .u-return:hover { background: var(--moss); color: white; }
+    .why-slide .u-tile {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 218px;
+      align-items: center;
+      gap: 4px;
+      padding: 28px 25px 28px 38px;
+      text-align: left;
+      border-width: 3px;
+    }
+    .u-tile > .u-art { width: 218px; height: 200px; }
+    .u-tile:hover { border-color: var(--moss); }
+    .u-tile-copy { display: flex; flex-direction: column; align-items: flex-start; }
+    .u-tile .big-head { color: var(--ink); margin-bottom: 26px; }
+    .u-tile .u-question { font-size: 36px; font-weight: 700; line-height: 1.4; }
+    .u-topics { margin-top: 12px; font-size: 32px; font-weight: 500; color: #5b5244; }
+    .u-more {
+      gap: 24px;
+      color: var(--ink);
+      background: var(--swiss-light);
+      margin-top: 35px;
+      border-radius: 14px;
+      font-weight: 700;
+      padding: 9px 22px;
+    }
+    .u-more > span { line-height: 1; font-size: 40px; }
+    .u-tile:hover .u-more { background: var(--moss); color: white; }
+    .u-art { display: block; width: 100%; height: auto; }
+    .why-slide h2, .why-slide h3, .u-before blockquote {
+      font-family: var(--hand);
+      font-weight: 900;
+      letter-spacing: .012em;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    .why-slide h2 { font-size: 52px; }
+    .why-slide h3 { font-size: 42px; }
+    .u-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+      flex: 1;
+      min-height: 0;
+      grid-template-rows: 100%;
+      gap: 24px;
+    }
+    .u-ask {
+      flex: none;
+      background: var(--moss);
+      color: #FBF5E6;
+      border-radius: 22px;
+      padding: 22px 36px;
+      min-height: 102px;
+      font-weight: 700;
+      line-height: 1.36;
+      font-size: 36px;
+      letter-spacing: .005em;
+      gap: 31px;
+    }
+    .u-ask > span { color: #FBF5E6; }
+    .u-ask strong {
+      flex-shrink: 0;
+      font-weight: 900;
+      color: #F2DDB9;
+      border-right: 3px solid #b2bea0;
+      padding-right: 31px;
+    }
+    .u-guide {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 18px 28px;
+      gap: 18px;
+      min-width: 0;
+    }
+    .u-guide .u-lead { font-size: 36px; line-height: 1.52; font-weight: 500; }
+    .u-steps {
+      flex: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.42;
+    }
+    .u-steps > div {
+      flex: 1 0 auto;
+      display: grid;
+      align-items: center;
+      grid-template-columns: 211px 1fr;
+      gap: 24px;
+      padding: 10px 0;
+      border-top: 2px solid var(--rule);
+    }
+    .u-steps dd, .u-task p, .u-task blockquote, .u-notes blockquote, .u-timeline p { text-wrap: pretty; }
+    .u-steps dt {
+      color: var(--ink);
+      padding: 7px 8px;
+      border-radius: 12px;
+      background: #d7e1c7;
+      font-weight: 900;
+      text-align: center;
+    }
+    .u-paper {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 19px 36px 22px;
+      border: 3px solid #c7cfb8;
+      border-radius: 25px;
+      background-color: var(--page);
+      background-image: linear-gradient(#929c7713 1.5px, transparent 1.5px), linear-gradient(to right,#929c7713 1.5px,transparent 1.5px);
+      background-size: 34px 34px;
+    }
+    .u-paper figcaption {
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 38px;
+      color: var(--ink);
+    }
+    .u-paper figcaption span { font-weight: 500; font-size: 32px; color: #695c50; }
+    .u-canvas { flex: auto; min-height: 0; }
+    .u-canvas svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      font-size: 40px;
+      font-weight: 900;
+      text-anchor: middle;
+      fill: var(--dark-chocolate);
+      font-family: var(--font-body);
+    }
+    .u-canvas .u-furniture { font-size: 35px; font-weight: 700; }
+    .u-canvas svg text { text-anchor: middle; }
+    .u-toggle {
+      display: flex;
+      gap: 6px;
+      background: #e4ead8;
+      border-radius: 18px;
+      padding: 6px;
+    }
+    .u-toggle button {
+      text-align: center;
+      border: 0;
+      font-weight: 700;
+      flex: 1;
+      color: var(--ink);
+      line-height: 1.2;
+      background: transparent;
+      border-radius: 13px;
+      padding: 11px 6px;
+    }
+    .u-toggle button[aria-pressed="true"] { background: var(--moss); color: #fff; }
+    .u-toggle button[aria-pressed="false"]:hover { background: var(--swiss-light); }
+    .u-tasks, .u-task { display: flex; flex-direction: column; min-height: 0; }
+    .u-tasks { flex: 1; gap: 24px; }
+    .u-tasks h2 { text-align: center; padding-top: 5px; }
+    .u-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; min-height: 0; }
+    .u-task {
+      border-radius: 26px;
+      background: var(--page);
+      border: 3px solid var(--w1-mid);
+      padding: 0 31px 27px;
+      font-size: 35px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .u-top-art {
+      height: 206px;
+      margin: 0 -31px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px 22px 0 0;
+      background: #dce5d1;
+    }
+    .u-task:nth-child(2) .u-top-art { background: #f4e5c5; }
+    .u-task:nth-child(3) .u-top-art { background: #d8e3dc; }
+    .u-top-art .u-art { height: 100%; width: auto; }
+    .u-task h3 { margin-bottom: 12px; }
+    .u-task blockquote {
+      border-top: 2px solid var(--rule);
+      margin-top: auto;
+      min-height: 165px;
+      font-weight: 700;
+      padding-top: 19px;
+      color: var(--moss);
+      font-size: 34px;
+    }
+    .u-record { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); }
+    .u-notes { padding: 32px 36px 34px; justify-content: space-between; }
+    .u-notes figcaption { padding-bottom: 21px; border-bottom: 2px solid var(--rule); }
+    .u-versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; text-align: center; }
+    .u-versions p { font-size: 37px; font-weight: 700; }
+    .u-versions svg { display: block; width: 100%; margin: 8px 0 14px; }
+    .u-versions strong { font-size: 35px; color: var(--rust); font-weight: 900; }
+    .u-versions > div:last-child strong { color: #38602e; }
+    .u-notes blockquote {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.55;
+      background: #fff1cb;
+      padding: 22px 24px;
+      border-radius: 8px;
+    }
+    .u-timeline {
+      flex: 1;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .u-timeline li { position: relative; padding-left: 52px; }
+    .u-timeline li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--w1-mid);
+      border: 5px solid var(--moss);
+    }
+    .u-timeline li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50px;
+      bottom: -27px;
+      left: 15px;
+      border-left: 4px dotted #98a587;
+    }
+    .u-timeline p { font-size: 35px; font-weight: 500; line-height: 1.5; margin-top: 13px; }
+    .u-reflect { grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr); }
+    .u-before {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      align-items: center;
+      border-radius: 26px;
+      padding: 37px 28px 38px;
+      background: #dce5cf;
+    }
+    .u-small-title { font-size: 35px; font-weight: 700; color: var(--moss); }
+    .u-before blockquote { font-size: 47px; line-height: 1.47; }
+    .u-before-art { width: 84%; }
+    .u-before-art svg { display: block; width: 100%; }
+    .u-before p { font-size: 36px; line-height: 1.53; font-weight: 700; }
+    .u-after { padding: 24px 34px 4px; }
+    .u-after .u-steps { font-size: 37px; line-height: 1.55; }
+    .u-after .u-steps > div { grid-template-columns: 125px 1fr; gap: 29px; }
+    .u-after b { color: var(--ink); background: linear-gradient(transparent 57%,#ffe6a8 57%); white-space: nowrap; }
+    .overview-grid .ov-item { overflow-wrap: anywhere; }
+
+    /* 第一週單元 2｜五類總覽與題目切換 */
+    .eg-slide [hidden] { display: none !important; }
+    .eg-slide .eg-art { display: block; flex: none; }
+    .eg-map {
+      display: grid;
+      flex: 1;
+      min-height: 0;
+      gap: 18px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    .eg-map .eg-tile {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      padding: 30px 32px;
+      border-width: 3px;
+    }
+    .eg-tile .big-head { color: var(--ink); font-size: 40px; margin-bottom: 25px; white-space: nowrap; }
+    .eg-tile .eg-q { font-size: 36px; line-height: 1.42; font-weight: 700; }
+    .eg-tile .eg-desc { font-size: 32px; color: #5b5244; font-weight: 500; margin-top: 12px; }
+    .eg-tile .u-more { gap: 18px; margin-top: 50px; font-size: 32px; }
+    .eg-tile .eg-art {
+      position: absolute;
+      width: 152px;
+      height: 140px;
+      right: 26px;
+      bottom: 25px;
+      pointer-events: none;
+    }
+    .eg-map .eg-tile:nth-child(-n+2) { grid-column: span 3; padding: 30px 38px; }
+    .eg-tile:nth-child(-n+2) .big-head { font-size: 42px; }
+    .eg-tile:nth-child(-n+2) .u-more { margin-top: 36px; }
+    .eg-tile:nth-child(-n+2) .eg-art { width: 240px; height: 220px; right: 32px; bottom: 50%; transform: translateY(50%); }
+    .eg-tile:hover { border-color: var(--moss); }
+    .eg-tile:hover .u-more { background: var(--moss); color: white; }
+
+    .eg-main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 528px minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      gap: 22px;
+    }
+    .eg-picker {
+      display: grid;
+      gap: 13px;
+      grid-template-rows: 65px repeat(5,minmax(0,1fr));
+      min-height: 0;
+    }
+    .eg-pick-label {
+      color: var(--ink);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      line-height: 1.25;
+    }
+    .eg-pick-label strong { font: 900 39px/1.2 var(--hand); }
+    .eg-pick-label > span { font-weight: 500; color: #59614d; }
+    .eg-picker .eg-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: left;
+      border-radius: 20px;
+      padding: 12px 22px;
+      border: 3px solid #cbd4bd;
+      background-color: var(--w1-soft);
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.32;
+      transition: background-color .14s ease, border-color .14s ease;
+    }
+    .eg-item .eg-n {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--page);
+      color: var(--moss);
+    }
+    .eg-item .eg-arr { flex: none; margin-left: auto; font-size: 47px; font-weight: 500; line-height: 1; color: #718068; padding-bottom: 6px; }
+    .eg-item .eg-paperclip { flex: none; width: 35px; height: 35px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+    .eg-item:hover { border-color: var(--moss); background-color: #dce6cb; }
+    .eg-item[aria-pressed="true"] { background: var(--moss); color: #fff; border-color: var(--moss); }
+    .eg-item[aria-pressed="true"] .eg-n { background: #F2DDB9; color: var(--ink); }
+    .eg-item[aria-pressed="true"] .eg-arr { color: #F2DDB9; }
+    .eg-item[aria-pressed="true"]:focus-visible { outline: 4px solid #F2DDB9; outline-offset: -9px; }
+    .eg-board {
+      min-width: 0;
+      min-height: 0;
+      border-radius: 25px;
+      border: 3px solid var(--rule);
+      background: var(--page);
+    }
+    .eg-panel {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .eg-heading {
+      background-color: #e3ead8;
+      border-radius: 22px 22px 0 0;
+      padding: 12px 36px 12px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 234px;
+      flex: none;
+    }
+    .eg-stem { min-width: 0; flex: 1; }
+    .eg-heading .eg-art { width: 213px; height: 195px; }
+    .eg-skill { display: flex; align-items: center; gap: 30px; font-weight: 700; color: var(--moss); line-height: 1.25; margin-bottom: 15px; }
+    .eg-panel h2 { font-size: 48px; color: var(--dark-chocolate); line-height: 1.31; text-wrap: balance; }
+    .eg-link {
+      font: 700 32px/1.22 var(--font-body);
+      color: #fff;
+      background: var(--moss);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+    }
+    .eg-link:hover, .eg-link:focus-visible { background: var(--dark-chocolate); color: #F2DDB9; }
+    .eg-steps {
+      display: grid;
+      flex: 1;
+      grid-template-rows: repeat(3,minmax(0,1fr));
+      padding: 4px 38px 9px;
+    }
+    .eg-steps > div {
+      display: grid;
+      grid-template-columns: 241px minmax(0,1fr);
+      align-items: center;
+      gap: 28px;
+    }
+    .eg-steps > div + div { border-top: 2px solid #dbdfcf; }
+    .eg-steps dt {
+      text-align: center;
+      font-weight: 900;
+      font-size: 34px;
+      background-color: #e8eedf;
+      color: var(--ink);
+      border-radius: 13px;
+      padding: 10px 5px;
+      white-space: nowrap;
+    }
+    .eg-steps dd {
+      font-size: 36px;
+      color: var(--dark-chocolate);
+      font-weight: 500;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+    .eg-discuss {
+      height: 119px;
+      padding: 9px 27px 9px 35px;
+      gap: 26px;
+    }
+    .eg-discuss strong { min-width: 178px; text-align: center; padding-right: 26px; }
+    .eg-discuss > div { flex: 1; min-width: 0; color: #FBF5E6; }
+    .eg-discuss p { line-height: 1.36; text-wrap: pretty; }
+    .eg-discuss p + p { font-size: 34px; }
+    .eg-discuss .eg-flip {
+      flex: none;
+      color: var(--ink);
+      background: #F2DDB9;
+      font-size: 32px;
+      line-height: 1.24;
+      font-weight: 900;
+      border: 0;
+      border-radius: 14px;
+      min-width: 215px;
+      padding: 13px 22px;
+    }
+    .eg-discuss .eg-flip:hover { background: #fff; }
+    .eg-flip[aria-expanded="true"] { background: var(--swiss-light); }
+
+    /* 第 9 頁｜自主學習可用線上資源 */
+    .res-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(0, 1.16fr) minmax(0, 0.84fr);
+      gap: 14px;
+      min-height: 0;
+    }
+    .res-card {
+      border-radius: 26px;
+      padding: 16px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      border: 3px solid var(--rule);
+      background: var(--page);
+      min-height: 0;
+    }
+    .res-card.res-extend {
+      background: var(--w1-soft);
+      border-color: var(--w1-main);
+    }
+    .res-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .res-name {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .res-tag {
+      font-size: 32px;
+      font-weight: 900;
+      padding: 4px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.15;
+    }
+    .res-tag.base { background: #F2DDB9; color: var(--dark-chocolate); }
+    .res-tag.ext  { background: var(--moss); color: #ffffff; }
+    .res-desc {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--dark-chocolate);
+    }
+    .res-pts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .res-pts li {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.28;
+      color: var(--dark-chocolate);
+    }
+    .res-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .res-link {
+      font: 900 32px/1.15 var(--font-body);
+      color: #ffffff;
+      background: var(--moss);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+    .res-link:hover { background: var(--dark-chocolate); color: #F2DDB9; }
+    .res-link.sub {
+      background: var(--swiss-light);
+      color: var(--ink);
+      border: 2.5px solid var(--moss);
+    }
+    .res-link.sub:hover { background: var(--moss); color: #ffffff; }
+
+    /* ==================== 第二週｜Perplexity AI 教學投影片 (咖啡奶茶系) ==================== */
+    .px-hero {
+      background: linear-gradient(125deg, var(--w2-deep) 0%, #7E6553 58%, #A78B71 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border: 3px solid rgba(111, 88, 73, 0.35);
+      flex-shrink: 0;
+    }
+    .px-hero-title {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--lemon-meringue);
+      margin-bottom: 6px;
+    }
+    .px-hero-sub {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #ffffff;
+    }
+    .px-hero-pill {
+      background: rgba(242, 221, 185, 0.16);
+      border: 2.5px solid var(--lemon-meringue);
+      color: var(--lemon-meringue);
+      border-radius: 20px;
+      padding: 14px 22px;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .px-compare {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      min-height: 0;
+    }
+    .px-col {
+      border-radius: 26px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      border: 3px solid rgba(111, 88, 73, 0.22);
+      background: var(--swiss-light);
+    }
+    .px-col.px-col-soft {
+      background: var(--w2-soft);
+    }
+    .px-col.px-col-focus {
+      background: var(--w2-mid);
+      border-color: var(--w2-deep);
+      border-width: 4px;
+    }
+    .px-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .px-col-title {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.18;
+    }
+    .px-star-badge {
+      background: var(--lemon-meringue);
+      color: var(--dark-chocolate);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 32px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .px-pts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+    .px-pts li {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--dark-chocolate);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 16px;
+      padding: 12px 18px;
+    }
+    .px-col.px-col-focus .px-pts li {
+      background: rgba(251, 245, 230, 0.92);
+    }
+
+    /* 6 大用途總覽 2x3 互動格 */
+    .px-grid-6 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      min-height: 0;
+    }
+    .px-cat-card {
+      border-radius: 26px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      border: 3px solid rgba(111, 88, 73, 0.24);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      font-family: var(--font-body);
+      color: var(--dark-chocolate);
+    }
+    .px-cat-card.tone-a { background: var(--w2-mid); }
+    .px-cat-card.tone-b { background: var(--w2-soft); }
+    .px-cat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--w2-deep);
+      box-shadow: 0 10px 24px rgba(111, 88, 73, 0.18);
+    }
+    .px-cat-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .px-cat-title {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.18;
+    }
+    .px-cat-desc {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--dark-chocolate);
+    }
+    .px-cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .px-chip {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--w2-deep);
+      border-radius: 12px;
+      padding: 5px 14px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    /* 6 大用途實戰互動詳解頁 */
+    .px-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 440px minmax(0, 1fr);
+      gap: 20px;
+      min-height: 0;
+    }
+    .px-picker {
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      min-height: 0;
+    }
+    .px-tab {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: 3px solid rgba(111, 88, 73, 0.24);
+      background: var(--w2-soft);
+      color: var(--dark-chocolate);
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .px-tab:hover {
+      border-color: var(--w2-deep);
+      background: var(--w2-mid);
+    }
+    .px-tab[aria-pressed="true"] {
+      background: var(--w2-deep);
+      border-color: var(--w2-deep);
+      color: #ffffff;
+    }
+    .px-tab-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--w2-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .px-tab[aria-pressed="true"] .px-tab-num {
+      background: var(--lemon-meringue);
+      color: var(--dark-chocolate);
+    }
+    .px-tab-arr {
+      margin-left: auto;
+      opacity: 0.65;
+      font-weight: 900;
+    }
+    .px-board {
+      border-radius: 26px;
+      border: 3px solid rgba(111, 88, 73, 0.28);
+      background: var(--swiss-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .px-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+    .px-panel[hidden] { display: none; }
+    .px-panel-head {
+      background: var(--w2-mid);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 3px solid rgba(111, 88, 73, 0.18);
+      flex-shrink: 0;
+    }
+    .px-panel-title {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.18;
+    }
+    .px-panel-sub {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark-chocolate);
+      white-space: nowrap;
+    }
+    .px-steps {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 16px;
+      padding: 18px 28px;
+    }
+    .px-step-row {
+      display: grid;
+      grid-template-columns: 274px minmax(0, 1fr);
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid rgba(111, 88, 73, 0.14);
+    }
+    .px-step-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .px-step-tag {
+      background: var(--w2-soft);
+      color: var(--w2-deep);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 32px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.18;
+    }
+    .px-step-desc {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--dark-chocolate);
+    }
+    .px-prompt-box {
+      margin: 0 24px 16px;
+      background: var(--w3-tint);
+      border: 3px solid var(--w3-mid);
+      border-radius: 18px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .px-prompt-text {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--dark-chocolate);
+      flex: 1;
+    }
+    .px-prompt-text strong {
+      color: var(--w3-deep);
+    }
+    .px-copy-btn {
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 900;
+      background: var(--w2-deep);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+    .px-copy-btn:hover {
+      background: var(--dark-chocolate);
+      color: var(--lemon-meringue);
+    }
+    .px-tip-bar {
+      background: var(--w2-deep);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 26px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+    .px-tip-bar[hidden] { display: none; }
+    .px-tip-bar strong {
+      color: var(--lemon-meringue);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-right: 16px;
+      border-right: 3px solid rgba(242, 221, 185, 0.4);
+    }
+
+    /* 四大工具比較 2x2 */
+    .px-compare-4 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      min-height: 0;
+    }
+    .px-tool-card {
+      border-radius: 24px;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      border: 3px solid rgba(111, 88, 73, 0.22);
+      background: var(--swiss-light);
+    }
+    .px-tool-card.soft { background: var(--w2-soft); }
+    .px-tool-card.mid  { background: var(--w2-mid); }
+    .px-tool-card.focus {
+      background: var(--w2-mid);
+      border-color: var(--w2-deep);
+      border-width: 4px;
+    }
+    .px-tool-desc {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--dark-chocolate);
+    }
+    .px-tool-eg {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.28;
+      color: var(--w2-deep);
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 14px;
+      padding: 8px 16px;
+    }
+
+    /* 第二週新增頁面共用組件 */
+    .w2-flow-bar {
+      background: var(--w2-deep);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .w2-flow-step {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .w2-flow-step b { color: var(--lemon-meringue); }
+    .w2-flow-arr {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--lemon-meringue);
+      flex-shrink: 0;
+    }
+
+    .w2-tpl-card {
+      background: var(--w3-tint);
+      border: 3px solid var(--w3-mid);
+      border-radius: 22px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      flex: 1;
+    }
+    .w2-tpl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .w2-tpl-title {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--w3-deep);
+    }
+    .w2-tpl-body {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--dark-chocolate);
+    }
+    .w2-tpl-body mark {
+      background: var(--lemon-meringue);
+      color: var(--dark-chocolate);
+      padding: 0 6px;
+      border-radius: 6px;
+    }
+
+    /* 提問好壞四階演進 */
+    .w2-lv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .w2-lv-card {
+      border-radius: 22px;
+      padding: 16px 22px;
+      border: 3px solid rgba(111, 88, 73, 0.22);
+      background: var(--swiss-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .w2-lv-card.lv-mid { background: var(--w2-soft); }
+    .w2-lv-card.lv-best {
+      background: var(--w2-mid);
+      border-color: var(--w2-deep);
+      border-width: 4px;
+    }
+    .w2-lv-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .w2-lv-badge {
+      font-size: 32px;
+      font-weight: 900;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: var(--w2-soft);
+      color: var(--w2-deep);
+      white-space: nowrap;
+    }
+    .w2-lv-card.lv-best .w2-lv-badge {
+      background: var(--w2-deep);
+      color: var(--lemon-meringue);
+    }
+    .w2-lv-judge {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--chocolate-soft);
+      white-space: nowrap;
+    }
+    .w2-lv-card.lv-best .w2-lv-judge { color: var(--w2-deep); }
+    .w2-lv-quote {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--dark-chocolate);
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 14px;
+      padding: 10px 16px;
+    }
+
+    /* 表單範例 6 款重點格 */
+    .w2-law-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      flex: 1;
+    }
+    .w2-law-item {
+      background: var(--swiss-light);
+      border: 2.5px solid rgba(111, 88, 73, 0.2);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .w2-law-item strong {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.2;
+    }
+    .w2-law-item span {
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--dark-chocolate);
+      line-height: 1.25;
+    }
+
+    /* 依需求找資源 5 列對照表 */
+    .w2-need-list {
+      flex: 1;
+      display: grid;
+      grid-template-rows: auto repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      min-height: 0;
+    }
+    .w2-need-row {
+      display: grid;
+      grid-template-columns: 330px 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .w2-need-row.head > div {
+      background: var(--w2-deep);
+      color: var(--lemon-meringue);
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 900;
+      border-radius: 16px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+    }
+    .w2-need-cell {
+      border-radius: 18px;
+      padding: 12px 20px;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.28;
+      display: flex;
+      align-items: center;
+      border: 2.5px solid rgba(111, 88, 73, 0.18);
+      background: var(--swiss-light);
+      color: var(--dark-chocolate);
+    }
+    .w2-need-cell.q {
+      background: var(--w2-mid);
+      color: var(--w2-deep);
+      font-weight: 900;
+    }
+    .w2-need-cell.src {
+      background: var(--w2-soft);
+      font-weight: 700;
+    }
+    /* 第二週第 24 頁｜APA 引用與條列模式 */
+    .w2-apa-cite {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--dark-chocolate);
+      padding-left: 1.8em;
+      text-indent: -1.8em;
+      word-break: break-word;
+    }
+    .w2-apa-cite em {
+      font-style: italic;
+      font-weight: 700;
+    }
+    .w2-apa-cite a {
+      color: var(--w2-deep);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    .w2-bullet-list {
+      list-style: disc;
+      padding-left: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 8px;
+      flex: 1;
+      margin: 0;
+    }
+    .w2-bullet-list li {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.32;
+      color: var(--dark-chocolate);
+    }
+    .w2-bullet-list li strong {
+      color: var(--w2-deep);
+      font-weight: 900;
+    }
+    .w2-chips-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .w2-chips-row .kw-chip {
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+      padding: 8px 14px;
+    }
+
+    /* 第二週第 19 頁｜六格查資料練習活動 */
+    .w2-prac-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      min-height: 0;
+    }
+    .w2-prac-card {
+      border-radius: 24px;
+      padding: 18px 20px;
+      border: 3px solid rgba(111, 88, 73, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+    }
+    .w2-prac-card.tone-a { background: var(--w2-mid); }
+    .w2-prac-card.tone-b { background: var(--w2-soft); }
+    .w2-prac-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .w2-prac-row.q-row {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 16px;
+      padding: 14px 16px;
+      flex: 1;
+    }
+    .w2-tag {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.15;
+      padding: 5px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .w2-tag.t-topic {
+      background: var(--w2-deep);
+      color: #ffffff;
+    }
+    .w2-tag.t-q {
+      background: var(--lemon-meringue);
+      color: var(--dark-chocolate);
+    }
+    .w2-tag.t-src {
+      background: var(--dark-chocolate);
+      color: var(--lemon-meringue);
+    }
+    .w2-prac-topic {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.2;
+    }
+    .w2-prac-q {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.36;
+      color: var(--dark-chocolate);
+    }
+    .w2-prac-src {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--dark-chocolate);
+    }
+
+    /* 第二週新增 5 頁｜關鍵字、五關檢核、AI 陷阱、APA 格式、學術誠信 */
+    .w2-kw-table {
+      display: grid;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1;
+    }
+    .w2-kw-row {
+      display: grid;
+      grid-template-columns: 94px 294px 1fr;
+      gap: 8px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 32px;
+      line-height: 1.18;
+    }
+    .w2-kw-key {
+      background: var(--w2-deep);
+      color: #ffffff;
+      font-weight: 900;
+      text-align: center;
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+    .w2-kw-zh { font-weight: 700; color: var(--dark-chocolate); white-space: nowrap; }
+    .w2-kw-en { font-weight: 500; color: var(--w2-deep); }
+    .w2-q-hl {
+      background: var(--lemon-meringue);
+      color: var(--dark-chocolate);
+      padding: 0 4px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+    .w2-gsyn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      min-height: 0;
+    }
+    .w2-gsyn-card {
+      border-radius: 20px;
+      padding: 12px 18px;
+      border: 3px solid rgba(111, 88, 73, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      min-height: 0;
+    }
+    .w2-gsyn-card.tone-a { background: var(--w2-mid); }
+    .w2-gsyn-card.tone-b { background: var(--w2-soft); }
+    .w2-gsyn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.2;
+    }
+    .w2-gsyn-eg {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark-chocolate);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      padding: 7px 14px;
+      line-height: 1.24;
+    }
+    .w2-gtool-line {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark-chocolate);
+      line-height: 1.26;
+    }
+    .w2-gtool-line strong { color: var(--w2-deep); font-weight: 900; }
+
+    /* 第 8 頁｜Google搜尋關鍵字（左欄 1–4 切換，右欄詳細內容） */
+    .w2-gkw-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      gap: 20px;
+      min-height: 0;
+    }
+    .w2-gkw-nav {
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      min-height: 0;
+    }
+    .w2-gkw-tab {
+      appearance: none;
+      border: 3px solid rgba(111, 88, 73, 0.24);
+      border-radius: 22px;
+      background: var(--w2-soft);
+      color: var(--w2-deep);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.2;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .w2-gkw-tab:hover {
+      transform: translateX(4px);
+      border-color: var(--w2-deep);
+    }
+    .w2-gkw-tab[aria-pressed="true"] {
+      background: var(--w2-deep);
+      color: #ffffff;
+      border-color: var(--w2-deep);
+      box-shadow: 0 12px 24px rgba(111, 88, 73, 0.2);
+    }
+    .w2-gkw-num {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--w2-deep);
+      color: var(--lemon-meringue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: 34px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .w2-gkw-tab[aria-pressed="true"] .w2-gkw-num {
+      background: var(--lemon-meringue);
+      color: var(--dark-chocolate);
+    }
+    .w2-gkw-stage {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .w2-gkw-panel {
+      flex: 1;
+      border-radius: 26px;
+      background: var(--w2-mid);
+      border: 3px solid rgba(111, 88, 73, 0.26);
+      padding: 24px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 0;
+    }
+    .w2-gkw-panel[hidden] { display: none !important; }
+    .w2-gkw-phead {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.2;
+      padding-bottom: 10px;
+      border-bottom: 3px solid rgba(111, 88, 73, 0.22);
+    }
+    .w2-gkw-syn-item {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .w2-gkw-syn-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.24;
+    }
+    .w2-gkw-syn-eg {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark-chocolate);
+      line-height: 1.3;
+    }
+    .w2-gkw-ul {
+      list-style: disc;
+      padding-left: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 0;
+    }
+    .w2-gkw-ul > li {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.3;
+    }
+    .w2-gkw-subul {
+      list-style: circle;
+      padding-left: 52px;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .w2-gkw-subul > li {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--dark-chocolate);
+      line-height: 1.28;
+    }
+    .w2-trap-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .w2-trap-row + .w2-trap-row {
+      padding-top: 12px;
+      border-top: 2px dashed rgba(111, 88, 73, 0.25);
+    }
+    .w2-code-strip {
+      background: var(--lemon-meringue);
+      color: var(--dark-chocolate);
+      border: 2.5px solid var(--w3-main);
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .w2-syn-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      min-height: 0;
+    }
+    .w2-syn-card {
+      border-radius: 20px;
+      padding: 14px 16px;
+      border: 3px solid rgba(111, 88, 73, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .w2-syn-card.tone-a { background: var(--w2-mid); }
+    .w2-syn-card.tone-b { background: var(--w2-soft); }
+    .w2-syn-code {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--w2-deep);
+      color: var(--lemon-meringue);
+      font-size: 32px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 12px;
+      line-height: 1.15;
+    }
+    .w2-syn-desc {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--dark-chocolate);
+      line-height: 1.22;
+    }
+    .w2-syn-eg {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--w2-deep);
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 12px;
+      padding: 6px 12px;
+      line-height: 1.2;
+    }
+
+    /* 五關來源檢核與紅黃綠燈 */
+    .w2-craap-list {
+      display: grid;
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      min-height: 0;
+    }
+    .w2-craap-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-radius: 20px;
+      padding: 12px 20px;
+      border: 3px solid rgba(111, 88, 73, 0.22);
+      background: var(--w2-soft);
+    }
+    .w2-craap-row.alt { background: var(--w2-mid); }
+    .w2-craap-row.veto {
+      background: var(--w2-mid);
+      border-color: var(--w2-deep);
+      border-width: 3.5px;
+    }
+    .w2-craap-badge {
+      width: 118px;
+      flex-shrink: 0;
+      text-align: center;
+      background: var(--w2-deep);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 900;
+      border-radius: 14px;
+      padding: 10px 8px;
+      line-height: 1.15;
+    }
+    .w2-craap-row.veto .w2-craap-badge {
+      background: var(--dark-chocolate);
+      color: var(--lemon-meringue);
+    }
+    .w2-craap-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .w2-craap-q {
+      font-size: 33px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .w2-veto-pill {
+      background: var(--lemon-meringue);
+      color: var(--dark-chocolate);
+      font-size: 32px;
+      font-weight: 900;
+      padding: 2px 12px;
+      border-radius: 999px;
+      line-height: 1.15;
+    }
+    .w2-craap-tip {
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--dark-chocolate);
+      line-height: 1.24;
+    }
+    .w2-light-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+    .w2-light-card {
+      flex: 1;
+      border-radius: 22px;
+      padding: 16px 22px;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .w2-light-card.green { background: #E3E6D2; border-color: #6E7B4F; }
+    .w2-light-card.yellow { background: #F2DDB9; border-color: #B88A4E; }
+    .w2-light-card.red { background: #F4DCD3; border-color: #A3473A; }
+    .w2-light-head {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .w2-light-card.green .w2-light-head { color: #4B5733; }
+    .w2-light-card.yellow .w2-light-head { color: #7A5530; }
+    .w2-light-card.red .w2-light-head { color: #8A3626; }
+    .w2-light-desc {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark-chocolate);
+      line-height: 1.3;
+    }
+
+    /* AI 幻覺三大陷阱 */
+    .w2-trap-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      min-height: 0;
+    }
+    .w2-trap-card {
+      border-radius: 24px;
+      padding: 20px 22px;
+      border: 3px solid rgba(111, 88, 73, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 0;
+    }
+    .w2-trap-card.tone-a { background: var(--w2-mid); }
+    .w2-trap-card.tone-b { background: var(--w2-soft); }
+    .w2-trap-title {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--w2-deep);
+      line-height: 1.2;
+    }
+    .w2-trap-case {
+      background: rgba(255, 255, 255, 0.88);
+      border-left: 7px solid #A3473A;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark-chocolate);
+      line-height: 1.34;
+    }
+    .w2-trap-fix {
+      flex: 1;
+      background: var(--swiss-light);
+      border: 2.5px solid var(--w2-deep);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--dark-chocolate);
+      line-height: 1.34;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .w2-trap-fix strong {
+      color: var(--w2-deep);
+      font-weight: 900;
+    }
+
+    /* APA 公式與常見錯誤 */
+    .w2-apa-list {
+      display: grid;
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+    .w2-apa-row {
+      display: grid;
+      grid-template-columns: 158px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-size: 32px;
+      line-height: 1.24;
+      color: var(--dark-chocolate);
+    }
+    .w2-apa-type {
+      background: var(--w2-deep);
+      color: #ffffff;
+      font-weight: 900;
+      text-align: center;
+      border-radius: 10px;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+    .w2-apa-formula { font-weight: 700; }
+    .w2-apa-formula em { font-style: italic; color: var(--w2-deep); font-weight: 900; }
+
+    /* 學術誠信三界線 */
+    .w2-eth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      min-height: 0;
+    }
+    .w2-eth-card {
+      border-radius: 22px;
+      padding: 18px 22px;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .w2-eth-card.green { background: #E3E6D2; border-color: #6E7B4F; }
+    .w2-eth-card.yellow { background: #F2DDB9; border-color: #B88A4E; }
+    .w2-eth-card.red { background: #F4DCD3; border-color: #A3473A; }
+    .w2-eth-head {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .w2-eth-card.green .w2-eth-head { color: #4B5733; }
+    .w2-eth-card.yellow .w2-eth-head { color: #7A5530; }
+    .w2-eth-card.red .w2-eth-head { color: #8A3626; }
+    .w2-eth-body {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark-chocolate);
+      line-height: 1.34;
+    }
+  </style>
+
+<style id="mobile-portrait">
+  /* ===== 手機直式版 ===== */
+  html,body{overflow:hidden;}
+  .deck-stage{width:780px!important;min-width:780px!important;height:auto;min-height:0!important;left:0!important;top:0!important;transform-origin:top left!important;box-shadow:none!important;}
+  .top-bar{height:auto!important;padding:12px 16px!important;gap:10px!important;}
+  .nav-tabs{overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;padding-bottom:2px;}
+  .nav-tabs::-webkit-scrollbar{display:none}
+  .nav-tab{font-size:28px!important;padding:8px 16px!important;flex:none;}
+  .top-controls{gap:8px!important;flex:none;}
+  .top-controls .ctrl-btn{font-size:28px!important;padding:8px 14px!important;}
+  #fsBtn{display:none!important}
+  .slides-viewport{flex:1;min-height:0;}
+  .slide{overflow-y:auto!important;overflow-x:hidden!important;padding:18px 20px 40px!important;gap:16px!important;-webkit-overflow-scrolling:touch;}
+  .slide > *{flex:0 0 auto!important;}
+  .slide *{white-space:normal!important;max-width:100%;}
+  .slide-header{flex-wrap:wrap!important;gap:10px!important;padding:16px 18px!important;}
+  .header-left{flex-wrap:wrap!important;gap:10px!important;}
+  .slide-title{font-size:40px!important;line-height:1.25!important;}
+  .hero-collage{width:100%!important;height:auto!important;aspect-ratio:560/310;}
+  .joy-card{min-height:0!important;}
+  .overview-grid{grid-template-columns:1fr!important;}
+  .modal-panel{max-height:none!important;height:100%;overflow-y:auto!important;padding:22px!important;}
+  .overlay-modal{padding:16px!important;}
+  .modal-panel .cta-btn,.modal-panel a{white-space:normal!important;text-align:center;height:auto!important;line-height:1.35!important;}
+  .mobile-bottom{flex:none;background:var(--swiss-light);border-top:3px solid rgba(74,56,45,.12);padding:10px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:30;}
+  .mobile-bottom .mb-row{display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between;}
+  .mobile-bottom .ctrl-btn{font-size:30px!important;padding:10px 34px!important;}
+  .mobile-sign{font-family:var(--font-display);font-size:26px;font-weight:900;color:var(--chocolate-soft);letter-spacing:.08em;}
+  .swipe-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;background:rgba(74,56,45,.85);color:#F6EBCE;font-size:26px;font-weight:700;padding:10px 22px;border-radius:999px;z-index:40;pointer-events:none;transition:opacity .6s;}
+</style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <div class="deck-stage" id="deckStage">
+
+      <!-- Editorial Top Navigation Bar -->
+            <header class="top-bar">
+        <nav class="nav-tabs" aria-label="第二週章節">
+          <button class="nav-tab active" data-jump="0" data-sec="cover" data-theme="w2">✦ 封面</button>
+          <button class="nav-tab" data-jump="1" data-sec="ppx" data-theme="w2">工具與Perplexity</button>
+          <button class="nav-tab" data-jump="7" data-sec="gkw" data-theme="w2">Google關鍵字</button>
+          <button class="nav-tab" data-jump="8" data-sec="verify" data-theme="w2">查證與APA</button>
+          <button class="nav-tab" data-jump="12" data-sec="form" data-theme="w2">表單範例</button>
+          <button class="nav-tab" data-jump="13" data-sec="prac" data-theme="w2">課堂練習</button>
+        </nav>
+
+        <div class="top-controls">
+          <button class="ctrl-btn links-trigger" id="openLinksBtn" title="開啟第二週課堂連結 (L)">🔗 課堂連結</button>
+          <button class="ctrl-btn" id="openGridBtn" title="投影片目錄 (G)">⊞ 目錄</button>
+          <button class="ctrl-btn" id="prevBtn" aria-label="上一頁">◀</button>
+          <div class="slide-counter" id="slideCounter">1 / 13</div>
+          <button class="ctrl-btn" id="nextBtn" aria-label="下一頁">▶</button>
+          <button class="ctrl-btn" id="fsBtn" title="全螢幕 (F)">⛶</button>
+        </div>
+      </header>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <main class="slides-viewport" id="slidesViewport">
+<!-- ==================== SLIDE 1: 第二週封面頁 ==================== -->
+<section class="slide active" data-theme="w2" data-label="首頁：第二週課程導覽">
+  <div class="hero-banner" style="background: linear-gradient(120deg, var(--w2-mid) 0%, var(--swiss-coffee) 52%, var(--w2-soft) 100%);">
+    <div style="flex:1; position:relative; z-index:2;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+        <span class="week-badge badge-dark">✦ 高中 16～18 週自主學習</span>
+        <span class="week-badge badge-w2">第二週引導課</span>
+      </div>
+      <h1 class="hero-title">用 AI 與 Google 查找文獻與資料</h1>
+      <p class="hero-sub">Perplexity 提問 · Google 關鍵字 · 檢核可信度 · 避免AI 幻覺 · APA 誠信</p>
+    </div>
+
+    <div class="hero-collage" aria-hidden="true">
+      <svg viewBox="0 0 560 310" width="560" height="310" xmlns="http://www.w3.org/2000/svg">
+        <path d="M95,42 C165,12 248,48 258,118 C268,190 198,258 122,248 C48,238 18,168 32,108 C42,68 62,56 95,42 Z" fill="#A78B71" opacity="0.82"/>
+        <path d="M298,26 C382,14 452,62 456,136 C460,210 390,262 312,248 C240,236 218,162 232,102 C244,54 260,32 298,26 Z" fill="#F6EBCE" stroke="#6F5849" stroke-width="3.5"/>
+        <path d="M398,110 C464,96 534,136 532,202 C530,264 468,298 402,286 C340,274 328,208 344,158 C356,124 372,116 398,110 Z" fill="#E5BF89" opacity="0.95"/>
+        <!-- Document + Magnifier illustration -->
+        <rect x="282" y="68" width="118" height="146" rx="14" fill="#F2DDB9" stroke="#6F5849" stroke-width="3.5" transform="rotate(-6 341 141)"/>
+        <line x1="304" y1="108" x2="372" y2="101" stroke="#6F5849" stroke-width="4" stroke-linecap="round"/>
+        <line x1="308" y1="134" x2="376" y2="127" stroke="#A78B71" stroke-width="4" stroke-linecap="round"/>
+        <line x1="312" y1="160" x2="358" y2="155" stroke="#6F5849" stroke-width="4" stroke-linecap="round"/>
+        <!-- Magnifying glass -->
+        <g transform="translate(142,140)" stroke="#F6EBCE" stroke-width="5" stroke-linecap="round" fill="none">
+          <circle cx="-6" cy="-6" r="34" fill="#F2DDB9" fill-opacity="0.24" stroke="#F6EBCE" stroke-width="5"/>
+          <line x1="19" y1="19" x2="44" y2="44" stroke="#F2DDB9" stroke-width="8"/>
+        </g>
+        <path d="M242,46 L246,60 L260,64 L246,68 L242,82 L238,68 L224,64 L238,60 Z" fill="#6F5849"/>
+        <path d="M482,56 L485,68 L497,71 L485,74 L482,86 L479,74 L467,71 L479,68 Z" fill="#A78B71"/>
+        <path d="M268,244 L271,254 L281,257 L271,260 L268,270 L265,260 L255,257 L265,254 Z" fill="#6F5849"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="fill-grid cols-3" style="grid-template-rows: 1fr auto;">
+    <div class="joy-card card-w2-mid clickable-card" data-jump="1" style="justify-content:space-between;">
+      <span class="sparkle">✦</span>
+      <div>
+        <div class="big-head" style="color:var(--w2-deep);">單元 1｜工具＆Perplexity</div>
+        <div class="kw-wrap">
+          <span class="kw-chip">四大工具怎麼選</span>
+          <span class="kw-chip">3 大功能＆提問法</span>
+          <span class="kw-chip">聚焦 ＆ 查證</span>
+        </div>
+      </div>
+      <div class="kw-line" style="background:var(--w2-deep); color:#ffffff;">
+        認識工具與提問技巧 ▶
+      </div>
+    </div>
+
+    <div class="joy-card card-w2-soft clickable-card" data-jump="7" style="justify-content:space-between;">
+      <span class="sparkle">✦</span>
+      <div>
+        <div class="big-head" style="color:var(--w2-deep);">單元 2｜Google 與查證</div>
+        <div class="kw-wrap">
+          <span class="kw-chip">Google搜尋關鍵字</span>
+          <span class="kw-chip">可信度＆避免幻覺</span>
+          <span class="kw-chip">APA ＆ 學術誠信</span>
+        </div>
+      </div>
+      <div class="kw-line" style="background:var(--w2-deep); color:#ffffff;">
+        學會查證與引用規範 ▶
+      </div>
+    </div>
+
+    <div class="joy-card card-w2-mid clickable-card" data-jump="12" style="justify-content:space-between;">
+      <span class="sparkle">✦</span>
+      <div>
+        <div class="big-head" style="color:var(--w2-deep);">單元 3｜範例與課堂練習</div>
+        <div class="kw-wrap">
+          <span class="kw-chip">五步驟作業流程</span>
+          <span class="kw-chip">第二週表單範例</span>
+          <span class="kw-chip">六大主題實作練習</span>
+        </div>
+      </div>
+      <div class="kw-line" style="background:var(--w2-deep); color:#ffffff;">
+        看表單範例與實作 ▶
+      </div>
+    </div>
+
+    <div class="joy-card card-choc" style="grid-column:1 / -1; flex-direction:row; align-items:center; justify-content:space-between; padding:16px 28px;">
+      <div style="font-size:33px; font-weight:700;">
+        ✦ 操作：左右滑動換頁 · 上下捲動看內容 · 上方「目錄」快速跳頁
+      </div>
+      <button class="cta-btn lemon" data-jump="1">開始第二週 ▶</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：四大工具怎麼選？">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜認識工具</span>
+      <h1 class="slide-title">四大工具怎麼選？</h1>
+    </div>
+  </div>
+
+  <div class="px-compare-4">
+    <div class="px-tool-card focus">
+      <div class="px-col-head">
+        <div class="px-col-title">✨ Perplexity AI</div>
+      </div>
+      <div class="px-tool-desc">適合用結構性提問找方向、整合重點並附上可驗證的來源線索</div>
+      <div class="px-tool-eg">例：「我是高中生，想比較紙橋承重，建議用哪些關鍵字找實驗方法？請條列並附來源。」→ 核對原文</div>
+    </div>
+
+    <div class="px-tool-card soft">
+      <div class="px-col-head">
+        <div class="px-col-title">🔍 Google 搜尋</div>
+      </div>
+      <div class="px-tool-desc">適合已知名稱或官方出處，著重關鍵字精準度搜尋，直接點到發布單位原始頁面</div>
+      <div class="px-tool-eg">例：查詢特定系所課程表、政府統計數據、軟體官方工具手冊</div>
+    </div>
+
+    <div class="px-tool-card soft">
+      <div class="px-col-head">
+        <div class="px-col-title">📓 NotebookLM</div>
+      </div>
+      <div class="px-tool-desc">手上已有 1～2 份指定資料，用來精準比對段落與做法</div>
+      <div class="px-tool-eg">例：「這兩份資料各怎麼測承重？請指出對應段落。」再回原文確認</div>
+    </div>
+
+    <div class="px-tool-card mid">
+      <div class="px-col-head">
+        <div class="px-col-title">💬 ChatGPT ／ Gemini</div>
+      </div>
+      <div class="px-tool-desc">適合腦力激盪、潤稿改寫、練習問答與釐清表達邏輯</div>
+      <div class="px-tool-eg">提醒：涉及數據、法規與文獻引用時，仍要回原始來源查證</div>
+    </div>
+  </div>
+
+  <div class="px-hero" style="padding:18px 28px;">
+    <div>
+      <div class="px-hero-title" style="font-size:44px; margin-bottom:6px;">Perplexity ＝ 結構化提問 ＋ 組織化回應</div>
+      <div class="px-hero-sub">用完整句子提問、接著追問，回答附上即時來源連結，大幅降低 AI 幻覺。</div>
+    </div>
+    <div class="px-hero-pill" style="padding:12px 22px;">✦ 附出處可查證</div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：Perplexity 3 大功能">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜Perplexity 功能</span>
+      <h1 class="slide-title">Perplexity 3 大功能</h1>
+    </div>
+  </div>
+
+  <div style="flex:1; display:grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap:16px; min-height:0;">
+    <div class="joy-card card-w2-mid" style="flex-direction:row; align-items:center; gap:24px; padding:18px 28px;">
+      <div style="width:450px; flex-shrink:0; display:flex; flex-direction:column; gap:8px; padding-right:22px; border-right:3px solid rgba(111, 88, 73, 0.28);">
+        <span class="w2-lv-badge" style="align-self:flex-start; background:var(--w2-deep); color:#ffffff;">功能 ①</span>
+        <div style="font-family:var(--font-display); font-size:40px; font-weight:900; color:var(--w2-deep); line-height:1.2;">切換搜尋來源</div>
+        <button class="cta-btn w2" data-jump="3" style="align-self:flex-start; font-size:28px; padding:8px 18px;">看說明 ▶</button>
+      </div>
+      <div class="w2-lv-quote" style="flex:1; padding:18px 24px; font-size:34px; line-height:1.38;">
+        <strong style="color:var(--w2-deep);">聚焦相關領域資訊：</strong>搜尋前先選擇來源（網頁、學術、社群、財經，可複選），幫你過濾雜訊，更快找到符合主題需求的資料。
+      </div>
+    </div>
+
+    <div class="joy-card card-w2-soft" style="flex-direction:row; align-items:center; gap:24px; padding:18px 28px;">
+      <div style="width:450px; flex-shrink:0; display:flex; flex-direction:column; gap:8px; padding-right:22px; border-right:3px solid rgba(111, 88, 73, 0.28);">
+        <span class="w2-lv-badge" style="align-self:flex-start; background:var(--w2-deep); color:#ffffff;">功能 ②</span>
+        <div style="font-family:var(--font-display); font-size:40px; font-weight:900; color:var(--w2-deep); line-height:1.2;">匯出對話紀錄</div>
+      </div>
+      <div class="w2-lv-quote" style="flex:1; padding:18px 24px; font-size:34px; line-height:1.38;">
+        <strong style="color:var(--w2-deep);">完整保存問答與來源：</strong>一鍵匯出成文件或複製整串紀錄，方便回顧查找脈絡，也能直接整理貼回自主學習表單。
+      </div>
+    </div>
+
+    <div class="joy-card card-w2-mid" style="flex-direction:row; align-items:center; gap:24px; padding:18px 28px;">
+      <div style="width:450px; flex-shrink:0; display:flex; flex-direction:column; gap:8px; padding-right:22px; border-right:3px solid rgba(111, 88, 73, 0.28);">
+        <span class="w2-lv-badge" style="align-self:flex-start; background:var(--w2-deep); color:#ffffff;">功能 ③</span>
+        <div style="font-family:var(--font-display); font-size:40px; font-weight:900; color:var(--w2-deep); line-height:1.2;">創立專案</div>
+      </div>
+      <div class="w2-lv-quote" style="flex:1; padding:18px 24px; font-size:34px; line-height:1.38;">
+        <strong style="color:var(--w2-deep);">整理主題討論避免許多工作階段雜亂：</strong>為自主學習建立專屬專案資料夾，集中收納所有追問與參考來源，下次接續研究一目了然。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：Perplexity 搜尋來源怎麼選">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜Perplexity 功能</span>
+      <h1 class="slide-title">搜尋前先選「來源」：讓答案從對的地方來</h1>
+    </div>
+    <span class="time-pill">功能 ① 詳解</span>
+  </div>
+
+  <div class="fill-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+    <div class="joy-card card-w2-mid" style="gap:12px; padding:20px 24px;">
+      <div class="mid-head" style="color:var(--w2-deep); margin:0;">🌐 網頁<span style="font-family:var(--font-body); font-size:30px; font-weight:700; color:var(--chocolate-soft);">Web</span></div>
+      <div class="kw-line" style="font-size:31px;"><strong>搜什麼：</strong>一般網站、新聞、政府與機構網頁</div>
+      <div class="kw-line" style="font-size:31px;"><strong>適合：</strong>查現況、新聞、官方資料（預設就是這個）</div>
+      <div class="tpl-demo" style="font-size:29px; margin-top:auto;"><strong>例：</strong>「高雄捷運黃線目前施工進度？」</div>
+    </div>
+    <div class="joy-card card-w2-soft" style="gap:12px; padding:20px 24px;">
+      <div class="mid-head" style="color:var(--w2-deep); margin:0;">🎓 學術<span style="font-family:var(--font-body); font-size:30px; font-weight:700; color:var(--chocolate-soft);">Academic</span></div>
+      <div class="kw-line" style="font-size:31px;"><strong>搜什麼：</strong>學術期刊、論文、研究報告</div>
+      <div class="kw-line" style="font-size:31px;"><strong>適合：</strong>找研究證據、寫文獻探討</div>
+      <div class="tpl-demo" style="font-size:29px; margin-top:auto;"><strong>例：</strong>「青少年睡前使用手機與睡眠品質的研究有哪些？」</div>
+    </div>
+    <div class="joy-card card-w2-mid" style="gap:12px; padding:20px 24px;">
+      <div class="mid-head" style="color:var(--w2-deep); margin:0;">💬 社群<span style="font-family:var(--font-body); font-size:30px; font-weight:700; color:var(--chocolate-soft);">Social</span></div>
+      <div class="kw-line" style="font-size:31px;"><strong>搜什麼：</strong>Reddit 等論壇與社群討論</div>
+      <div class="kw-line" style="font-size:31px;"><strong>適合：</strong>了解真實使用者經驗與看法</div>
+      <div class="tpl-demo" style="font-size:29px; margin-top:auto;"><strong>例：</strong>「高中生打工最常遇到哪些問題？」</div>
+    </div>
+    <div class="joy-card card-w2-soft" style="gap:12px; padding:20px 24px;">
+      <div class="mid-head" style="color:var(--w2-deep); margin:0;">📈 財經<span style="font-family:var(--font-body); font-size:30px; font-weight:700; color:var(--chocolate-soft);">Finance</span></div>
+      <div class="kw-line" style="font-size:31px;"><strong>搜什麼：</strong>股價、財報、公司與市場資料</div>
+      <div class="kw-line" style="font-size:31px;"><strong>適合：</strong>經濟、產業、公司相關題目</div>
+      <div class="tpl-demo" style="font-size:29px; margin-top:auto;"><strong>例：</strong>「台灣太陽能產業近年發展如何？」</div>
+    </div>
+  </div>
+
+  <div class="fill-grid" style="flex:0 0 auto; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);">
+    <div class="joy-card card-choc" style="padding:18px 26px; gap:10px;">
+      <div class="mid-head" style="margin:0; color:var(--lemon-meringue);">怎麼切換？三步驟</div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:nowrap; font-size:28px; font-weight:700; white-space:nowrap;">
+        <span class="kw-chip" style="font-size:28px; padding:8px 14px;">① 開新對話</span><span>→</span>
+        <span class="kw-chip" style="font-size:28px; padding:8px 14px;">② 點「來源」（地球圖示）</span><span>→</span>
+        <span class="kw-chip" style="font-size:28px; padding:8px 14px;">③ 勾選後再提問</span>
+      </div>
+    </div>
+    <div class="joy-card card-w2-star" style="padding:18px 26px; gap:8px;">
+      <div class="kw-line" style="font-size:30px;">✅ 可以<strong>複選</strong>，例如「網頁＋學術」</div>
+      <div class="kw-line" style="font-size:30px;">⚠️ 選了學術也要<strong>點開原文核對</strong></div>
+    </div>
+  </div>
+  <div style="font-size:24px; color:var(--chocolate-soft); text-align:right; margin-top:-8px;">＊選項名稱與位置可能隨 Perplexity 改版而不同；舊版介面稱為「Focus」。</div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：Perplexity 提問法">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜Perplexity 提問技巧</span>
+      <h1 class="slide-title">Perplexity 提問法</h1>
+    </div>
+  </div>
+
+  <div style="flex:1; display:flex; flex-direction:column; gap:12px; min-height:0;">
+    <!-- 上格：提問 6 原則（一行一行） -->
+    <div class="joy-card card-w2-mid" style="flex:1.5; justify-content:space-between; padding:14px 24px;">
+      <span class="sparkle">✦</span>
+      <div style="display:flex; flex-direction:column; flex:1; justify-content:space-between;">
+        <div class="big-head" style="color:var(--w2-deep); margin-bottom:6px;">好提問 6 大原則</div>
+        <div style="display:flex; flex-direction:column; gap:6px; flex:1; justify-content:space-evenly;">
+          <div class="kw-line" style="padding:6px 16px;"><strong>① 完整句子提問：</strong>不要堆零碎關鍵字</div>
+          <div class="kw-line" style="padding:6px 16px;"><strong>② 說清背景與目的：</strong>寫出我是誰、要做什麼、想知道什麼、用什麼來源、要什麼格式</div>
+          <div class="kw-line" style="padding:6px 16px;"><strong>③ 明確自己的角色：</strong>讓 AI 整理後的回覆用詞與深淺，更貼近你的角色與需求</div>
+          <div class="kw-line" style="padding:6px 16px;"><strong>④ 一次問一件事：</strong>問題聚焦、回答更精準</div>
+          <div class="kw-line" style="padding:6px 16px;"><strong>⑤ 指定格式與來源：</strong>表格／條列／台灣官方網站</div>
+          <div class="kw-line" style="padding:6px 16px;"><strong>⑥ 連續追問修正：</strong>選取片段追問，或點選底部提問建議</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下格：模板 1 -->
+    <div class="w2-tpl-card" style="flex:0.85; padding:14px 24px; gap:8px;">
+      <div class="w2-tpl-head">
+        <div class="w2-tpl-title">📝 模板 1｜查找資料與整理</div>
+      </div>
+      <div class="w2-tpl-body" style="line-height:1.34;">
+        我是<mark>【身份】</mark>，正在研究<mark>【主題】</mark>，我想知道<mark>【疑問】</mark>。請找 3–5 筆<mark>【時間範圍】</mark>的<mark>【來源類型】</mark>，以<mark>【輸出格式】</mark>的方式呈現。<br>
+        <strong>請注意：</strong>每筆都附上可點開的原始連結。找不到可靠來源請直接告訴我，不要推測或編造。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：好問法 vs 模糊問法">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜Perplexity 提問技巧</span>
+      <h1 class="slide-title">好問法 vs 模糊問法</h1>
+    </div>
+  </div>
+
+  <div class="w2-lv-grid" style="gap:16px; grid-template-rows: 0.66fr 1.34fr;">
+    <div class="w2-lv-card" style="padding:18px 26px; gap:14px;">
+      <div class="w2-lv-head">
+        <span class="w2-lv-badge">Lv.1 太籠統</span>
+        <span class="w2-lv-judge">❌ 無人設・沒方向</span>
+      </div>
+      <div class="w2-lv-quote" style="padding:14px 20px; font-size:34px;">「我想了解打工」</div>
+    </div>
+
+    <div class="w2-lv-card" style="padding:18px 26px; gap:14px;">
+      <div class="w2-lv-head">
+        <span class="w2-lv-badge">Lv.2 方向較明確</span>
+        <span class="w2-lv-judge">△ 有主題・缺用途</span>
+      </div>
+      <div class="w2-lv-quote" style="padding:14px 20px; font-size:34px;">「我想了解高中生打工相關權益」</div>
+    </div>
+
+    <div class="w2-lv-card lv-mid" style="padding:20px 26px; gap:14px;">
+      <div class="w2-lv-head">
+        <span class="w2-lv-badge">Lv.3 加上背景對象</span>
+        <span class="w2-lv-judge">○ 明確讀者與情境</span>
+      </div>
+      <div class="w2-lv-quote" style="padding:16px 20px; font-size:34px;">「我要寫一篇給高中生的月刊，主題是高中生打工相關權益」</div>
+    </div>
+
+    <div class="w2-lv-card lv-best" style="padding:18px 24px; gap:12px;">
+      <div class="w2-lv-head">
+        <span class="w2-lv-badge">Lv.4 較佳問法</span>
+        <span class="w2-lv-judge">✅ 角色＋疑問＋格式</span>
+      </div>
+      <div class="w2-lv-quote" style="padding:14px 18px 14px calc(18px + 1em); text-indent:-1em; font-size:32px; line-height:1.32;">
+        「我是高中老師，要寫給高中生的輔導月刊，正在研究打工權益與法規。我想知道勞動契約中的陷阱可能有什麼？請找5筆2024年內的網址，請用表格呈現項目、相關法規、資料來源。<br>
+        請注意：找不到可靠來源請直接告訴我，不要推測或編造。」
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：聚焦 ＆ 查證">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜Perplexity 提問技巧</span>
+      <h1 class="slide-title">聚焦 ＆ 查證</h1>
+    </div>
+  </div>
+
+  <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:18px; min-height:0;">
+    <div class="joy-card card-w2-mid" style="justify-content:center; gap:14px; padding:22px 26px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div class="mid-head" style="color:var(--w2-deep); margin:0;">① 聚焦來源</div>
+        <span class="w2-lv-badge" style="background:var(--w2-deep); color:#ffffff;">去掉部落格、內容農場</span>
+      </div>
+      <div class="w2-lv-quote" style="padding:18px 22px; line-height:1.4; font-size:34px;">
+        「請只保留<mark style="background:var(--lemon-meringue); color:var(--dark-chocolate); padding:0 6px; border-radius:6px; font-weight:900;">台灣政府網站（gov.tw）或學術期刊</mark>的來源。」
+      </div>
+    </div>
+
+    <div class="joy-card card-w2-soft" style="justify-content:center; gap:14px; padding:22px 26px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div class="mid-head" style="color:var(--w2-deep); margin:0;">② 要原句</div>
+        <span class="w2-lv-badge" style="background:var(--w2-deep); color:#ffffff;">確認數字真的在原文裡</span>
+      </div>
+      <div class="w2-lv-quote" style="padding:18px 22px; line-height:1.4; font-size:34px;">
+        「這筆資料的原文在哪一段？<mark style="background:var(--lemon-meringue); color:var(--dark-chocolate); padding:0 6px; border-radius:6px; font-weight:900;">請給我原句</mark>。」
+      </div>
+    </div>
+
+    <div class="joy-card card-w2-soft" style="justify-content:center; gap:14px; padding:22px 26px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div class="mid-head" style="color:var(--w2-deep); margin:0;">③ 找矛盾</div>
+        <span class="w2-lv-badge" style="background:var(--w2-deep); color:#ffffff;">看見不同觀點</span>
+      </div>
+      <div class="w2-lv-quote" style="padding:18px 22px; line-height:1.4; font-size:34px;">
+        「這些來源之間，有沒有<mark style="background:var(--lemon-meringue); color:var(--dark-chocolate); padding:0 6px; border-radius:6px; font-weight:900;">互相矛盾的地方</mark>？」
+      </div>
+    </div>
+
+    <div class="joy-card card-w2-mid" style="justify-content:center; gap:14px; padding:22px 26px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div class="mid-head" style="color:var(--w2-deep); margin:0;">④ 排格式</div>
+        <span class="w2-lv-badge" style="background:var(--w2-deep); color:#ffffff;">整理參考文獻</span>
+      </div>
+      <div class="w2-lv-quote" style="padding:18px 22px; line-height:1.4; font-size:34px;">
+        「請把以上來源整理成 <mark style="background:var(--lemon-meringue); color:var(--dark-chocolate); padding:0 6px; border-radius:6px; font-weight:900;">APA 第七版格式</mark>。」
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide w2-gkw-detail" data-theme="w2" data-label="第二週：Google搜尋關鍵字" style="gap:14px;">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜關鍵字搜尋</span>
+      <h1 class="slide-title">Google搜尋關鍵字</h1>
+    </div>
+  </div>
+
+  <div class="w2-gkw-layout">
+    <!-- 左欄：1–4 標題切換按鈕 -->
+    <div class="w2-gkw-nav" role="group" aria-label="Google搜尋關鍵字單元切換">
+      <button type="button" class="w2-gkw-tab" aria-pressed="true">
+        <span class="w2-gkw-num">1</span>
+        <span>設定關鍵字</span>
+      </button>
+      <button type="button" class="w2-gkw-tab" aria-pressed="false">
+        <span class="w2-gkw-num">2</span>
+        <span>搜尋語法</span>
+      </button>
+      <button type="button" class="w2-gkw-tab" aria-pressed="false">
+        <span class="w2-gkw-num">3</span>
+        <span>Google搜尋工具欄</span>
+      </button>
+      <button type="button" class="w2-gkw-tab" aria-pressed="false">
+        <span class="w2-gkw-num">4</span>
+        <span>當結果不理想</span>
+      </button>
+    </div>
+
+    <!-- 右欄：對應詳細內容面板 -->
+    <div class="w2-gkw-stage">
+      <!-- 面板 1：設定關鍵字 -->
+      <div class="w2-gkw-panel">
+        <div class="w2-gkw-phead">1 設定關鍵字（拆出概念、同義詞與英文）</div>
+        <div style="flex:1; display:grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap:16px;">
+          <div class="w2-kw-row" style="grid-template-columns: 120px 330px 1fr; padding:18px 24px; border-radius:18px; font-size:34px;">
+            <span class="w2-kw-key" style="padding:10px 8px;">對象</span>
+            <span class="w2-kw-zh">高中生、青少年</span>
+            <span class="w2-kw-en">adolescents, teenagers</span>
+          </div>
+          <div class="w2-kw-row" style="grid-template-columns: 120px 330px 1fr; padding:18px 24px; border-radius:18px; font-size:34px;">
+            <span class="w2-kw-key" style="padding:10px 8px;">變因</span>
+            <span class="w2-kw-zh">睡前手機、螢幕時間</span>
+            <span class="w2-kw-en">bedtime smartphone use, screen time</span>
+          </div>
+          <div class="w2-kw-row" style="grid-template-columns: 120px 330px 1fr; padding:18px 24px; border-radius:18px; font-size:34px;">
+            <span class="w2-kw-key" style="padding:10px 8px;">結果</span>
+            <span class="w2-kw-zh">專注力、注意力</span>
+            <span class="w2-kw-en">attention, concentration</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 面板 2：搜尋語法 -->
+      <div class="w2-gkw-panel" hidden>
+        <div class="w2-gkw-phead">2 搜尋語法</div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+          <div class="w2-gkw-syn-item">
+            <div class="w2-gkw-syn-title">① 不能被拆分的關鍵字：“詞組”</div>
+            <div class="w2-gkw-syn-eg">例：青少年 高中生 “螢幕時間” “專注力”</div>
+          </div>
+          <div class="w2-gkw-syn-item">
+            <div class="w2-gkw-syn-title">② 只找政府資料</div>
+            <div class="w2-gkw-syn-eg">例："高中生" "螢幕時間" "專注力" <span class="w2-q-hl">site:gov.tw</span></div>
+          </div>
+          <div class="w2-gkw-syn-item">
+            <div class="w2-gkw-syn-title">③ 只看學校、大學網站</div>
+            <div class="w2-gkw-syn-eg">例："高中生" "螢幕時間" "專注力" <span class="w2-q-hl">site:edu.tw</span></div>
+          </div>
+          <div class="w2-gkw-syn-item">
+            <div class="w2-gkw-syn-title">④ 只找 PDF 報告</div>
+            <div class="w2-gkw-syn-eg">例："高中生" "螢幕時間" "專注力" <span class="w2-q-hl">site:gov.tw</span> <span class="w2-q-hl">filetype:pdf</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 面板 3：Google搜尋工具欄 -->
+      <div class="w2-gkw-panel" hidden>
+        <div class="w2-gkw-phead">3 Google搜尋工具欄</div>
+        <div style="flex:1; background:rgba(255,255,255,0.9); border-radius:20px; padding:24px 30px; display:flex; flex-direction:column; justify-content:center;">
+          <ul class="w2-gkw-ul">
+            <li>設定時間區段</li>
+            <li>設定結果精準度（精準查詢詞組）</li>
+            <li>進階搜尋
+              <ul class="w2-gkw-subul">
+                <li>同時包含所有詞組</li>
+                <li>完全相符的詞組</li>
+                <li>網站類型</li>
+                <li>檔案類型</li>
+                <li>語言、發布地區</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 面板 4：當結果不理想 -->
+      <div class="w2-gkw-panel" hidden>
+        <div class="w2-gkw-phead">4 當結果不理想</div>
+        <div style="flex:1; display:grid; grid-template-rows: 1fr 1fr; gap:20px;">
+          <div style="background:rgba(255,255,255,0.92); border-left:10px solid var(--w2-deep); border-radius:20px; padding:26px 32px; display:flex; flex-direction:column; justify-content:center; gap:12px;">
+            <div style="font-family:var(--font-display); font-size:40px; font-weight:900; color:var(--w2-deep);">結果太少時</div>
+            <div style="font-size:35px; font-weight:700; color:var(--dark-chocolate); line-height:1.4;">拿掉一個概念、改用較口語或較學術的詞、改用英文。</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.92); border-left:10px solid var(--w3-main); border-radius:20px; padding:26px 32px; display:flex; flex-direction:column; justify-content:center; gap:12px;">
+            <div style="font-family:var(--font-display); font-size:40px; font-weight:900; color:var(--w3-deep);">結果太多時</div>
+            <div style="font-size:35px; font-weight:700; color:var(--dark-chocolate); line-height:1.4;">加上對象（高中）、地區（台灣）、時間（2020 年後）等限制詞。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：檢核資料可信度" style="gap:14px;">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜來源評估</span>
+      <h1 class="slide-title">檢核資料可信度</h1>
+    </div>
+  </div>
+
+  <div class="w2-craap-list" style="flex:1; gap:14px;">
+    <div class="w2-craap-row" style="padding:16px 28px; gap:24px;">
+      <div class="w2-craap-badge" style="width:140px; padding:14px 10px;">時效</div>
+      <div class="w2-craap-body" style="gap:6px;">
+        <div class="w2-craap-q" style="font-size:36px;">發布或更新時間會太舊嗎？</div>
+        <div class="w2-craap-tip" style="font-size:33px;">數據、科技類建議近 5 年；歷史、理論類可放寬</div>
+      </div>
+    </div>
+
+    <div class="w2-craap-row" style="padding:16px 28px; gap:24px;">
+      <div class="w2-craap-badge" style="width:140px; padding:14px 10px;">相關</div>
+      <div class="w2-craap-body" style="gap:6px;">
+        <div class="w2-craap-q" style="font-size:36px;">對象、地區有和你的題目一致嗎？</div>
+        <div class="w2-craap-tip" style="font-size:33px;">國外大學生的研究，不一定適用台灣高中生</div>
+      </div>
+    </div>
+
+    <div class="w2-craap-row" style="padding:16px 28px; gap:24px;">
+      <div class="w2-craap-badge" style="width:140px; padding:14px 10px;">權威</div>
+      <div class="w2-craap-body" style="gap:6px;">
+        <div class="w2-craap-q" style="font-size:36px;">作者或機構有相關專業嗎？</div>
+        <div class="w2-craap-tip" style="font-size:33px;">政府、大學、學術期刊 ＞ 媒體 ＞ 個人部落格</div>
+      </div>
+    </div>
+
+    <div class="w2-craap-row" style="padding:16px 28px; gap:24px;">
+      <div class="w2-craap-badge" style="width:140px; padding:14px 10px;">正確</div>
+      <div class="w2-craap-body" style="gap:6px;">
+        <div class="w2-craap-q" style="font-size:36px;">有附資料來源或研究方法嗎？</div>
+        <div class="w2-craap-tip" style="font-size:33px;">沒寫出處的數字，一律視為未驗證</div>
+      </div>
+    </div>
+
+    <div class="w2-craap-row" style="padding:16px 28px; gap:24px;">
+      <div class="w2-craap-badge" style="width:140px; padding:14px 10px;">目的</div>
+      <div class="w2-craap-body" style="gap:6px;">
+        <div class="w2-craap-q" style="font-size:36px;">為了告知研究，還是推銷說服？</div>
+        <div class="w2-craap-tip" style="font-size:33px;">有業配、帶貨或明顯立場時要特別小心</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：避免AI 幻覺" style="gap:14px;">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜查證思維</span>
+      <h1 class="slide-title">避免AI 幻覺</h1>
+    </div>
+  </div>
+
+  <div style="flex:1; display:flex; flex-direction:column; gap:16px; min-height:0;">
+    <div class="w2-trap-grid">
+      <!-- 陷阱 1 -->
+      <div class="w2-trap-card tone-a">
+        <div class="w2-trap-title">陷阱 ①｜假文獻</div>
+        <div class="w2-trap-case">
+          AI 說：「王大明（2021）《臺灣青少年研究期刊》指出，73% 高中生睡前滑手機超過一小時。」
+        </div>
+        <div class="w2-trap-fix" style="gap:12px;">
+          <div class="w2-trap-row">
+            <strong>⚠️ 問題：</strong>
+            <span>作者、期刊、數字都可能<span class="w2-q-hl">全是編造</span>。</span>
+          </div>
+          <div class="w2-trap-row">
+            <strong>✅ 正確做法：</strong>
+            <span>先到 <span class="w2-q-hl">Google 學術</span>或<span class="w2-q-hl">博碩士論文網</span>搜標題，搜不到就不能用。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 陷阱 2 -->
+      <div class="w2-trap-card tone-b">
+        <div class="w2-trap-title">陷阱 ②｜連結對不上</div>
+        <div class="w2-trap-case">
+          Perplexity 給了一個統計數字並附 [1] 連結，點開確實是政府網站，就能直接用嗎？
+        </div>
+        <div class="w2-trap-fix" style="gap:12px;">
+          <div class="w2-trap-row">
+            <strong>⚠️ 問題：</strong>
+            <span>AI 可能<span class="w2-q-hl">算錯數字</span>或<span class="w2-q-hl">搞混年份</span>。</span>
+          </div>
+          <div class="w2-trap-row">
+            <strong>✅ 正確做法：</strong>
+            <span>點開網頁按 <span class="w2-q-hl">Ctrl+F</span>（手機「在網頁中尋找」），<span class="w2-q-hl">找到原句才算數</span>。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 陷阱 3 -->
+      <div class="w2-trap-card tone-a">
+        <div class="w2-trap-title">陷阱 ③｜相關說成因果</div>
+        <div class="w2-trap-case">
+          AI 總結：「研究證實，睡前滑手機會<strong>導致</strong>隔天專注力下降。」
+        </div>
+        <div class="w2-trap-fix" style="gap:12px;">
+          <div class="w2-trap-row">
+            <strong>⚠️ 問題：</strong>
+            <span>多數研究只發現兩者<span class="w2-q-hl">有關聯</span>，並非因果。</span>
+          </div>
+          <div class="w2-trap-row">
+            <strong>✅ 正確做法：</strong>
+            <span>確認原文強度，報告寫「<span class="w2-q-hl">有研究發現兩者相關</span>」才精確。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w2-flow-bar" style="padding:14px 24px; gap:10px;">
+      <div class="w2-flow-step" style="background:var(--lemon-meringue); color:var(--dark-chocolate); padding:8px 16px;">共同檢查 3 步驟</div>
+      <div class="w2-flow-step" style="padding:8px 16px;"><b>1</b> 點開原始連結確認存在</div>
+      <span class="w2-flow-arr">→</span>
+      <div class="w2-flow-step" style="padding:8px 16px;"><b>2</b> 在原文找到原句與數字</div>
+      <span class="w2-flow-arr">→</span>
+      <div class="w2-flow-step" style="padding:8px 16px;"><b>3</b> 依照原文口氣轉述</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：APA 第七版引用格式與常見錯誤" style="gap:14px;">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜文獻格式</span>
+      <h1 class="slide-title">APA 第七版引用格式 ＆ 常見錯誤</h1>
+    </div>
+  </div>
+
+  <div style="flex:1; display:grid; grid-template-columns: 1.04fr 1fr; gap:18px; min-height:0;">
+    <!-- 左：五類來源格式 -->
+    <div class="joy-card card-w2-mid" style="padding:16px 20px; gap:10px; justify-content:space-between;">
+      <div style="font-family:var(--font-display); font-size:36px; font-weight:900; color:var(--w2-deep);">參考文獻格式</div>
+
+      <div class="w2-apa-list">
+        <div class="w2-apa-row">
+          <span class="w2-apa-type">網頁文章</span>
+          <span class="w2-apa-formula">作者或機構（年月日）。<em>文章標題</em>。網站名稱。網址</span>
+        </div>
+        <div class="w2-apa-row">
+          <span class="w2-apa-type">政府報告</span>
+          <span class="w2-apa-formula">發布機關（年）。<em>報告名稱</em>。網址</span>
+        </div>
+        <div class="w2-apa-row">
+          <span class="w2-apa-type">期刊論文</span>
+          <span class="w2-apa-formula">作者（年）。文章標題。<em>期刊名稱，卷</em>（期），頁碼。DOI</span>
+        </div>
+        <div class="w2-apa-row">
+          <span class="w2-apa-type">博碩論文</span>
+          <span class="w2-apa-formula">作者（年）。<em>論文名稱</em>［碩士論文，學校］。網址</span>
+        </div>
+        <div class="w2-apa-row">
+          <span class="w2-apa-type">台灣法規</span>
+          <span class="w2-apa-formula">法規名稱（民國○年○月修正）。全國法規資料庫。網址</span>
+        </div>
+      </div>
+
+      <div style="background:var(--lemon-meringue); border:2.5px solid var(--w3-main); border-radius:14px; padding:10px 16px; font-size:32px; font-weight:700; color:var(--dark-chocolate); line-height:1.28;">
+        <strong>斜體規則：</strong><br>期刊斜體「刊名與卷數」；報告、網頁、論文斜體「標題」（中文可改粗體）
+      </div>
+    </div>
+
+    <!-- 右：內文引用格式 + 常見地雷（黃色） -->
+    <div style="display:flex; flex-direction:column; gap:14px; min-height:0;">
+      <div class="joy-card card-w2-soft" style="flex:1.06; padding:14px 18px; gap:8px; justify-content:space-between;">
+        <div style="font-family:var(--font-display); font-size:36px; font-weight:900; color:var(--w2-deep);">內文引用格式</div>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:space-evenly;">
+          <div class="kw-line" style="padding:7px 14px;"><strong>括號／敘述：</strong>（王小明，2022）／王小明（2022）</div>
+          <div class="kw-line" style="padding:7px 14px; white-space:nowrap;"><strong>兩位作者：</strong><br>（王小明、陳美華，2022）／(Smith &amp; Lee, 2021)</div>
+          <div class="kw-line" style="padding:7px 14px; white-space:nowrap;"><strong>三位以上：</strong><br>（王小明等人，2022）／(Smith et al., 2021)</div>
+        </div>
+      </div>
+
+      <div class="joy-card card-w3-soft" style="flex:0.94; padding:14px 18px; gap:8px; justify-content:space-between; border-color:var(--w3-main);">
+        <div style="font-family:var(--font-display); font-size:36px; font-weight:900; color:var(--w3-deep);">⚠ 常見地雷</div>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:space-evenly;">
+          <div class="kw-line" style="padding:8px 14px;"><strong>①</strong> 「引用內文」沒對應「參考文獻」</div>
+          <div class="kw-line" style="padding:8px 14px;"><strong>② 寫錯年份：</strong>並非「查詢日」，而是「發布日」</div>
+          <div class="kw-line" style="padding:8px 14px;"><strong>③</strong> 沒核對格式，易出現錯誤</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：學術誠信與 AI 使用聲明" style="gap:14px;">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜學術倫理</span>
+      <h1 class="slide-title">學術誠信 ＆ AI 使用聲明（用 AI 不是作弊，隱瞞才是）</h1>
+    </div>
+  </div>
+
+  <div style="flex:1; display:flex; flex-direction:column; gap:14px; min-height:0;">
+    <!-- 上：三條界線 -->
+    <div class="w2-eth-grid" style="flex:0.86;">
+      <div class="w2-eth-card green">
+        <div class="w2-eth-head">🟢 可以做</div>
+        <div class="w2-eth-body">請 AI 想關鍵字、找來源入口、解釋看不懂的段落、檢查錯字。</div>
+      </div>
+      <div class="w2-eth-card green">
+        <div class="w2-eth-head">🟢 要標出處</div>
+        <div class="w2-eth-body">引用別人的數據、觀點、原句都要附來源；直接引用原句要加引號。</div>
+      </div>
+      <div class="w2-eth-card red">
+        <div class="w2-eth-head">🔴 不可以</div>
+        <div class="w2-eth-body">把 AI 寫的整段文字直接貼進報告、引用沒查證的 AI 資料、編造來源。</div>
+      </div>
+    </div>
+
+    <!-- 下：用自己的話寫三步驟 + AI 使用聲明範本 -->
+    <div style="flex:1.14; display:grid; grid-template-columns: 1.04fr 1.16fr; gap:16px; min-height:0;">
+      <div class="joy-card card-w2-soft" style="padding:16px 22px; gap:10px; justify-content:space-between;">
+        <div style="font-family:var(--font-display); font-size:36px; font-weight:900; color:var(--w2-deep);">「用自己的話寫」三步驟</div>
+        <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-evenly;">
+          <div class="kw-line" style="padding:9px 14px;"><strong>① 讀完關掉：</strong>看完原文後先關掉頁面</div>
+          <div class="kw-line" style="padding:9px 14px;"><strong>② 寫下重點：</strong>用 2～3 句寫下你記得的重點</div>
+          <div class="kw-line" style="padding:9px 14px; white-space:nowrap;"><strong>③ 對照與標註：</strong>重開原文核對資訊，並標示出處</div>
+        </div>
+      </div>
+
+      <div class="joy-card card-w2-mid" style="padding:16px 24px; gap:10px; justify-content:space-between;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="font-family:var(--font-display); font-size:36px; font-weight:900; color:var(--w2-deep);">AI 使用聲明範本</div>
+          <span style="background:var(--w2-deep); color:var(--lemon-meringue); font-size:32px; font-weight:900; padding:4px 16px; border-radius:999px;">放在報告的最後</span>
+        </div>
+
+        <div style="background:var(--lemon-meringue); border-radius:12px; padding:8px 16px; font-size:32px; font-weight:900; color:var(--dark-chocolate);">
+          必含三項：用了哪個工具 ＋ 用來做什麼 ＋ 怎麼查證
+        </div>
+
+        <div class="w2-lv-quote" style="padding:12px 18px; line-height:1.34;">
+          「本報告使用 Perplexity 協助搜尋文獻入口、ChatGPT 協助發想關鍵字。所有引用資料皆已點開原始來源核對；報告內文由本人撰寫，AI 未直接產生任何段落。」
+        </div>
+
+        <div style="font-size:32px; font-weight:700; color:var(--w2-deep);">
+          💡 可將 Perplexity 匯出的對話紀錄附在學習歷程中作為佐證
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：第二週表單填寫範例" style="gap:12px;">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜作業範例</span>
+      <h1 class="slide-title">第二週表單填寫範例</h1>
+    </div>
+  </div>
+
+  <div class="w2-flow-bar" style="padding:10px 14px; gap:6px;">
+    <div class="w2-flow-step" style="padding:6px 10px;"><b>1</b> 說人設・主題・疑惑</div>
+    <span class="w2-flow-arr">→</span>
+    <div class="w2-flow-step" style="padding:6px 10px;"><b>2</b> 延伸追問公信來源</div>
+    <span class="w2-flow-arr">→</span>
+    <div class="w2-flow-step" style="padding:6px 10px;"><b>3</b> 整理 APA 格式</div>
+    <span class="w2-flow-arr">→</span>
+    <div class="w2-flow-step" style="padding:6px 10px;"><b>4</b> 列點抓重點</div>
+    <span class="w2-flow-arr">→</span>
+    <div class="w2-flow-step" style="padding:6px 10px;"><b>5</b> 判斷內容後填表單</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 0.9fr 1.9fr; gap:14px; flex-shrink:0;">
+    <div class="joy-card card-w2-mid" style="padding:12px 20px; gap:8px; justify-content:center;">
+      <div style="font-size:32px; font-weight:900; color:var(--w2-deep);">① 我想學習／弄懂的內容</div>
+      <div class="w2-lv-quote" style="padding:10px 16px; font-size:33px; line-height:1.3;">高中生打工前該注意什麼</div>
+    </div>
+
+    <div class="joy-card card-w2-soft" style="padding:12px 22px; gap:8px; justify-content:center;">
+      <div style="font-size:32px; font-weight:900; color:var(--w2-deep);">② 原始資料（APA 格式）</div>
+      <div class="w2-lv-quote" style="padding:10px 16px;">
+        <div class="w2-apa-cite" style="line-height:1.28;">
+          法務部（2026年12月4日）。<em>勞動基準法施行細則第7條</em>。全國法規資料庫。<br><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&flno=7" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&amp;flno=7</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="joy-card card-w2-mid" style="flex:1; padding:14px 24px; gap:10px; justify-content:space-between; min-height:0;">
+    <div style="font-size:33px; font-weight:900; color:var(--w2-deep);">③ 條列我需要的內容重點</div>
+    <div class="w2-lv-quote" style="padding:12px 20px; flex:1; display:flex; min-height:0;">
+      <ul class="w2-bullet-list" style="gap:6px;">
+        <li><strong>工作場所與工作內容（第1款）：</strong>對應「打工前先確認」，核對徵才廣告和契約是否一致。</li>
+        <li><strong>工時、休息與請假（第2款）：</strong>上下班時間、休息、休假、例假、休息日、請假和輪班換班。</li>
+        <li><strong>工資（第3款）：</strong>工資的議定、調整、計算、結算，以及給付日期與方法。</li>
+        <li><strong>膳宿費與工作用具費（第6款）：</strong>確認制服和工具是否需自付及金額。</li>
+        <li><strong>災害補償與一般傷病補助（第10款）：</strong>對應「保險與職災」單元。</li>
+        <li><strong>紀律與獎懲（第11、12款）：</strong>可延伸判斷罰款、扣薪是否合法。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-theme="w2" data-label="第二週：查資料實作練習（六大主題）">
+  <div class="slide-header">
+    <div class="header-left">
+      <span class="week-badge badge-w2">第二週｜課堂練習</span>
+      <h1 class="slide-title">查資料實作練習：依主題查找對應來源</h1>
+    </div>
+  </div>
+
+  <div class="w2-prac-grid">
+    <!-- 1. 防災 -->
+    <div class="w2-prac-card tone-a">
+      <div class="w2-prac-row">
+        <span class="w2-tag t-topic">主題</span>
+        <span class="w2-prac-topic">1. 防災</span>
+      </div>
+      <div class="w2-prac-row q-row">
+        <span class="w2-tag t-q">疑惑</span>
+        <span class="w2-prac-q">家裡的防災包，最基本要準備哪些東西？</span>
+      </div>
+      <div class="w2-prac-row">
+        <span class="w2-tag t-src">資料來源</span>
+        <span class="w2-prac-src">即時新聞、政府官方資料</span>
+      </div>
+    </div>
+
+    <!-- 2. 手機與睡眠 -->
+    <div class="w2-prac-card tone-b">
+      <div class="w2-prac-row">
+        <span class="w2-tag t-topic">主題</span>
+        <span class="w2-prac-topic">2. 手機與睡眠</span>
+      </div>
+      <div class="w2-prac-row q-row">
+        <span class="w2-tag t-q">疑惑</span>
+        <span class="w2-prac-q">睡前滑手機，和高中生的睡眠品質有什麼關聯？</span>
+      </div>
+      <div class="w2-prac-row">
+        <span class="w2-tag t-src">資料來源</span>
+        <span class="w2-prac-src">學術研究</span>
+      </div>
+    </div>
+
+    <!-- 3. 太陽能板 -->
+    <div class="w2-prac-card tone-a">
+      <div class="w2-prac-row">
+        <span class="w2-tag t-topic">主題</span>
+        <span class="w2-prac-topic">3. 太陽能板</span>
+      </div>
+      <div class="w2-prac-row q-row">
+        <span class="w2-tag t-q">疑惑</span>
+        <span class="w2-prac-q">在同一個地點，太陽能板的傾斜角度和發電量有什麼關係？</span>
+      </div>
+      <div class="w2-prac-row">
+        <span class="w2-tag t-src">資料來源</span>
+        <span class="w2-prac-src">學術研究</span>
+      </div>
+    </div>
+
+    <!-- 4. 捷運 -->
+    <div class="w2-prac-card tone-b">
+      <div class="w2-prac-row">
+        <span class="w2-tag t-topic">主題</span>
+        <span class="w2-prac-topic">4. 捷運</span>
+      </div>
+      <div class="w2-prac-row q-row">
+        <span class="w2-tag t-q">疑惑</span>
+        <span class="w2-prac-q">最近哪一條高雄捷運新路線有工程更新？報導提到進展到哪一步？</span>
+      </div>
+      <div class="w2-prac-row">
+        <span class="w2-tag t-src">資料來源</span>
+        <span class="w2-prac-src">即時新聞、政府官方資料</span>
+      </div>
+    </div>
+
+    <!-- 5. 大學科系 -->
+    <div class="w2-prac-card tone-a">
+      <div class="w2-prac-row">
+        <span class="w2-tag t-topic">主題</span>
+        <span class="w2-prac-topic">5. 大學科系</span>
+      </div>
+      <div class="w2-prac-row q-row">
+        <span class="w2-tag t-q">疑惑</span>
+        <span class="w2-prac-q">建築系看高中作品時，想看到學生哪些能力？</span>
+      </div>
+      <div class="w2-prac-row">
+        <span class="w2-tag t-src">資料來源</span>
+        <span class="w2-prac-src">大學官方資料</span>
+      </div>
+    </div>
+
+    <!-- 6. 太空 -->
+    <div class="w2-prac-card tone-b">
+      <div class="w2-prac-row">
+        <span class="w2-tag t-topic">主題</span>
+        <span class="w2-prac-topic">6. 太空</span>
+      </div>
+      <div class="w2-prac-row q-row">
+        <span class="w2-tag t-q">疑惑</span>
+        <span class="w2-prac-q">SpaceX 最近一次星艦試飛，原本想完成什麼？實際做到哪一步？</span>
+      </div>
+      <div class="w2-prac-row">
+        <span class="w2-tag t-src">資料來源</span>
+        <span class="w2-prac-src">即時新聞</span>
+      </div>
+    </div>
+  </div>
+</section>
+      </main>
+
+      <!-- Modal 1: Slide Overview Directory -->
+      <div class="overlay-modal" id="gridModal" aria-hidden="true">
+        <div class="modal-panel">
+          <div class="modal-header">
+            <div class="modal-title">⊞ 第二週投影片目錄</div>
+            <button class="ctrl-btn" id="closeGridBtn">✕ 關閉</button>
+          </div>
+          <div class="overview-grid" id="overviewGrid"></div>
+        </div>
+      </div>
+
+      <!-- Modal 2: Floating Classroom Links Hub (Week 2 Only) -->
+      <div class="overlay-modal" id="linksModal" aria-hidden="true">
+        <div class="modal-panel" style="max-width:1100px;">
+          <div class="modal-header">
+            <div class="modal-title">🔗 第二週課堂快速連結</div>
+            <button class="ctrl-btn" id="closeLinksBtn">✕ 關閉</button>
+          </div>
+          <div class="joy-card card-w2-mid" style="gap:16px; padding:26px 30px;">
+            <div class="mid-head" style="color:var(--w2-deep); margin:0;">AI 工具 ＆ 示範原文連結</div>
+            <a class="cta-btn w2" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">🔗 Perplexity AI 官網</a>
+            <button class="cta-btn w2" data-jump="3">📖 Perplexity 搜尋來源說明（投影片）</button>
+            <a class="cta-btn" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&flno=7" target="_blank" rel="noopener noreferrer">📄 全國法規資料庫：《勞動基準法施行細則》第 7 條</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('deckStage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const navTabs = Array.from(document.querySelectorAll('.nav-tab'));
+      const counter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const gridModal = document.getElementById('gridModal');
+      const linksModal = document.getElementById('linksModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+
+      let current = 0;
+
+      function scaleStage() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = vw / 780;
+        stage.style.height = (vh / scale) + 'px';
+        stage.style.minHeight = (vh / scale) + 'px';
+        stage.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener('resize', scaleStage);
+      scaleStage();
+
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `ov-item t-w2 ${idx === current ? 'current' : ''}`;
+          btn.textContent = `${idx + 1}. ${s.dataset.label || ''}`;
+          btn.addEventListener('click', () => {
+            goTo(idx);
+            closeModals();
+          });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      function goTo(index) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        slides[current].classList.remove('active');
+        current = clamped;
+        slides[current].classList.add('active');
+
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+        progressFill.style.backgroundColor = '#6F5849';
+
+        const sec = current === 0 ? 'cover'
+          : current <= 6 ? 'ppx'
+          : current === 7 ? 'gkw'
+          : current <= 11 ? 'verify'
+          : current === 12 ? 'form'
+          : 'prac';
+        navTabs.forEach((tab) => {
+          tab.classList.toggle('active', tab.dataset.sec === sec);
+        });
+        try {
+          history.replaceState(null, '', `#slide-${current + 1}`);
+        } catch (err) {
+          if (err.name !== 'SecurityError') throw err;
+        }
+      }
+
+      function closeModals() {
+        gridModal.classList.remove('open');
+        gridModal.setAttribute('aria-hidden', 'true');
+        linksModal.classList.remove('open');
+        linksModal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+      document.getElementById('openGridBtn').addEventListener('click', () => {
+        buildOverview();
+        linksModal.classList.remove('open');
+        linksModal.setAttribute('aria-hidden', 'true');
+        gridModal.classList.add('open');
+        gridModal.setAttribute('aria-hidden', 'false');
+      });
+      document.getElementById('closeGridBtn').addEventListener('click', closeModals);
+
+      document.getElementById('openLinksBtn').addEventListener('click', () => {
+        gridModal.classList.remove('open');
+        gridModal.setAttribute('aria-hidden', 'true');
+        linksModal.classList.add('open');
+        linksModal.setAttribute('aria-hidden', 'false');
+      });
+      document.getElementById('closeLinksBtn').addEventListener('click', closeModals);
+
+      [gridModal, linksModal].forEach((m) => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) closeModals();
+        });
+      });
+
+      document.getElementById('fsBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.querySelectorAll('[data-jump]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          const target = Number(el.dataset.jump);
+          if (!Number.isNaN(target)) { goTo(target); closeModals(); }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModals();
+          return;
+        }
+        if (gridModal.classList.contains('open') || linksModal.classList.contains('open')) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(slides.length - 1);
+        } else if (e.key.toLowerCase() === 'g') {
+          buildOverview();
+          gridModal.classList.add('open');
+          gridModal.setAttribute('aria-hidden', 'false');
+        } else if (e.key.toLowerCase() === 'l') {
+          linksModal.classList.add('open');
+          linksModal.setAttribute('aria-hidden', 'false');
+        } else if (e.key.toLowerCase() === 'f') {
+          document.getElementById('fsBtn').click();
+        } else if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[1-4]$/.test(e.key)) {
+          const active = slides[current];
+          if (active && active.classList.contains('w2-gkw-detail')) {
+            const tab = active.querySelectorAll('.w2-gkw-tab')[Number(e.key) - 1];
+            if (tab) {
+              e.preventDefault();
+              tab.click();
+            }
+          }
+        }
+      });
+
+      // 第 8 頁｜Google搜尋關鍵字 1–4 切換
+      document.querySelectorAll('.w2-gkw-detail').forEach((slide) => {
+        const tabs = Array.from(slide.querySelectorAll('.w2-gkw-tab'));
+        const panels = slide.querySelectorAll('.w2-gkw-panel');
+        tabs.forEach((tab, i) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((other, j) => {
+              other.setAttribute('aria-pressed', String(j === i));
+              if (panels[j]) panels[j].hidden = j !== i;
+            });
+          });
+        });
+      });
+
+      const hashMatch = location.hash.match(/^#slide-(\d+)$/);
+      if (hashMatch) {
+        goTo(Number(hashMatch[1]) - 1);
+      } else {
+        goTo(0);
+      }
+    })();
+  </script>
+
+<script>
+/* ===== 手機直式版：版面重排、底部導覽、署名、左右滑動 ===== */
+(function(){
+  const stage=document.getElementById('deckStage')||document.querySelector('.deck-stage');
+  const viewport=document.querySelector('.slides-viewport');
+  // 底部導覽列＋署名
+  const bar=document.createElement('div');bar.className='mobile-bottom';
+  const row=document.createElement('div');row.className='mb-row';
+  ['prevBtn','slideCounter','nextBtn'].forEach(id=>{const el=document.getElementById(id);if(el)row.appendChild(el);});
+  const sign=document.createElement('div');sign.className='mobile-sign';sign.textContent='Gina教室的AI奇蹟';
+  bar.appendChild(row);bar.appendChild(sign);
+  viewport.after(bar);
+
+  // 版面重排：多欄改單欄，固定寬度改自適應
+  function px(v){const m=/^([\d.]+)px$/.exec(v);return m?+m[1]:null;}
+  function reflow(root){
+    root.querySelectorAll('*').forEach(el=>{
+      const cs=getComputedStyle(el);
+      if(cs.display==='grid'||cs.display==='inline-grid'){
+        const cols=cs.gridTemplateColumns.split(' ').filter(Boolean);
+        const inline=(el.getAttribute('style')||'').match(/grid-template-columns:\s*([^;]+)/);
+        const tpl=inline?inline[1]:'';
+        const fixed=tpl.match(/(\d+)px/g)||[];
+        const fixedSum=fixed.reduce((a,b)=>a+parseInt(b),0);
+        const labelRow=/px/.test(tpl)&&/fr/.test(tpl)&&cols.length<=3&&fixedSum<=400&&!/px\s+1fr\s+1fr/.test(tpl);
+        const classLabel=/w2-apa-row|w2-kw-row|px-step-row|eg-steps|u-steps|check-grid/.test(el.className+' '+(el.parentElement?el.parentElement.className:''));
+        if(cols.length>1 && !(labelRow||classLabel)){
+          el.style.setProperty('grid-template-columns','minmax(0,1fr)','important');
+        }else if(classLabel||labelRow){
+          // 標籤欄縮窄
+          if(fixedSum>260){el.style.setProperty('grid-template-columns',fixed.length>=2?'auto auto minmax(0,1fr)':'auto minmax(0,1fr)','important');}
+        }
+        el.style.setProperty('grid-template-rows','none','important');
+        el.style.setProperty('grid-auto-rows','auto','important');
+        el.style.setProperty('height','auto','important');
+      }
+      if(cs.display==='flex'&&cs.flexDirection==='row'){
+        el.style.setProperty('flex-wrap','wrap','important');
+      }
+      const w=px(el.style.width);
+      if(w&&w>300&&!el.closest('svg')){el.style.setProperty('width','100%','important');el.style.setProperty('border-right','none','important');}
+      if(el.style.height==='100%')el.style.setProperty('height','auto','important');
+      if(el.style.flex&&/^[\d.]/.test(el.style.flex)&&el.closest('.slide'))el.style.setProperty('flex','0 0 auto','important');
+      if(el.tagName==='svg'&&px(el.getAttribute('width'))>400){el.removeAttribute('width');el.removeAttribute('height');el.style.width='100%';el.style.height='auto';}
+    });
+    // 左側固定寬度的標題欄（含 border-right）改成上方
+    root.querySelectorAll('[style*="border-right"]').forEach(el=>{
+      el.style.setProperty('border-right','none','important');el.style.setProperty('padding-right','0','important');
+      el.style.setProperty('border-bottom','3px solid rgba(111,88,73,.28)','important');el.style.setProperty('padding-bottom','10px','important');
+    });
+  }
+  document.querySelectorAll('.slide').forEach(s=>{const was=s.classList.contains('active');s.style.display='flex';reflow(s);s.style.display='';});
+  document.querySelectorAll('.modal-panel').forEach(reflow);
+
+  // 換頁時捲回頂端
+  const mo=new MutationObserver(()=>{const a=document.querySelector('.slide.active');if(a)a.scrollTop=0;});
+  document.querySelectorAll('.slide').forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['class']}));
+
+  // 左右滑動換頁（上下捲動不受影響）
+  let sx=0,sy=0,t0=0;
+  viewport.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();},{passive:true});
+  viewport.addEventListener('touchend',e=>{
+    const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-t0<800&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){
+      document.getElementById(dx<0?'nextBtn':'prevBtn').click();
+    }
+  },{passive:true});
+
+  // 第一次開啟的提示
+  const hint=document.createElement('div');hint.className='swipe-hint';hint.textContent='← 左右滑動換頁 · 上下捲動看內容 →';
+  stage.appendChild(hint);setTimeout(()=>hint.style.opacity='0',2800);setTimeout(()=>hint.remove(),3600);
+})();
+</script>
+</body>
+</html>
